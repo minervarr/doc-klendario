@@ -1,0 +1,313 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{gui/ --- the weekly 16:9 view}\label{gui--the-weekly-169-view}
+
+The product\textquotesingle s rendering frontend (Phase 4). It links \texttt{core}; \texttt{core} never links
+it. Drawing is \texttt{vk\_canvas}; the window/host seam is \texttt{app\_shell}.
+
+\subsection{The shape: three layers, only one of them needs a GPU}\label{the-shape-three-layers-only-one-of-them-needs-a-gpu}
+
+\begin{verbatim}
+week_layout   geometry      pure. Rectangles from pixels + instants.
+scene         decisions     pure. Colours, labels, borders, hatch, now-line,
+                            header — emitted as a list of draw ops.
+scene_render  mapping       the ONLY vk_canvas code. Maps ops to Canvas calls.
+\end{verbatim}
+
+The split exists because a renderer cannot be tested on a machine without a GPU
+and a display, and everything a pixel needs is a decision. \texttt{scene\_test} asserts
+the whole visual contract as an op list; the renderer is small enough to read in
+one sitting.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+File & Role \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{src/week\_layout.\{hh,cc\}} & \texttt{frameFor} (16cm×9cm baseline margins), \texttt{weekGrid} (Sunday-first columns), \texttt{layoutDay} (overlap clusters), \texttt{dayTimeRect}, \texttt{tailRect}, \texttt{offsetForInstant} \\
+\texttt{src/local\_time.\{hh,cc\}} & the one place a timezone is consulted: instant → local civil day with its \textbf{half-open UTC bounds} (23/25 h on DST days), 24-hour labels \\
+\texttt{src/theme.\{hh,cc\}} & chrome palette + \texttt{UiMetrics} derived from the content rect (no DPI query, no device pixels) \\
+\texttt{src/scene.\{hh,cc\}} & \texttt{WeekModel} + \texttt{TextMetrics} → \texttt{Scene} (draw ops and hit targets) \\
+\texttt{src/week\_store.\{hh,cc\}} & \texttt{Db} + local week → \texttt{WeekModel}, one \texttt{EventQuery} \\
+\texttt{src/editor.\{hh,cc\}} & the edit form as pure state: Event ↔ local-time fields, the resolved UTC hint, validation, DST flags \\
+\texttt{src/editor\_scene.\{hh,cc\}} & the modal\textquotesingle s draw ops and \texttt{field:*} / \texttt{editor:*} hit targets \\
+\texttt{src/editor\_store.\{hh,cc\}} & the form → \texttt{Db::insertEvent} / CAS \texttt{updateEvent} / delete bridge \\
+\texttt{src/text\_inputs.\{hh,cc\}} & the codepoint/size set the glyph cache must bake before measuring \\
+\texttt{src/scene\_render.\{hh,cc\}} & \texttt{Scene} → \texttt{Canvas}; \texttt{FontTextMetrics}; descent clip \\
+\texttt{src/week\_view.\{hh,cc\}} & \texttt{AppView}: window, \texttt{RasterFont}, writable DB, editor input, 1 s poll, F12 capture \\
+\texttt{src/gui\_main.cc} & \texttt{app\_shell\_main}: \texttt{-\/-db}, \texttt{-\/-key-file}, \texttt{-\/-hidden}, \texttt{-\/-read-only}, \texttt{-\/-screenshot-dir} \\
+\texttt{tools/capture\_main.cc} & headless fixture PNG scenarios (dev tooling) \\
+\texttt{tools/edit\_bench.cc} & edit-path timings: save, reload, scene, atlas (dev tooling) \\
+\end{longtable}
+}
+
+\subsection{Build}\label{build}
+
+The pure half (\texttt{klend\_ario\_view} + its suites: geometry, local time, theme,
+scene, week store, text inputs, refresh, editor, editor scene, editor store)
+always builds. The window and the capture tool need the Vulkan SDK, the Slang
+compiler and the Wayland/xkb development packages, so they are behind one
+option:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cmake} \AttributeTok{{-}B}\NormalTok{ build }\AttributeTok{{-}G}\NormalTok{ Ninja }\AttributeTok{{-}DCMAKE\_BUILD\_TYPE}\OperatorTok{=}\NormalTok{Debug }\AttributeTok{{-}DKLEND\_BUILD\_GUI}\OperatorTok{=}\NormalTok{ON}
+\ExtensionTok{ninja} \AttributeTok{{-}C}\NormalTok{ build}
+\end{Highlighting}
+\end{Shaded}
+
+\texttt{slangc} is resolved from \texttt{-DVCE\_SLANGC=/path/to/slangc} first, then from
+\texttt{\$VULKAN\_SDK/bin}, then from \texttt{PATH} on Linux. Shaders are compiled to
+\texttt{build/assets/shaders} and copied beside the binary together with \texttt{fonts/ui/},
+because \texttt{FileAssetReader} looks next to the executable.
+
+\subsection{Run}\label{run}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./build/gui/klend\_ario\_gui}                     \CommentTok{\# the real state database}
+\ExtensionTok{./build/gui/klend\_ario\_gui} \AttributeTok{{-}{-}db}\NormalTok{ /tmp/demo.db   }\CommentTok{\# a throwaway one}
+\ExtensionTok{./build/gui/klend\_ario\_gui} \AttributeTok{{-}{-}help}
+\end{Highlighting}
+\end{Shaded}
+
+Keys: \texttt{Left}/\texttt{Right} previous/next week · \texttt{T} today · \texttt{H} toggle hidden blocks
+(sleep) · \texttt{N} new · \texttt{Enter} edit selected · \texttt{Esc} cancel/close or quit ·
+\texttt{F12} screenshot. The header buttons do the same with the mouse. Click an event
+once to select it, again (or \texttt{Enter}) to open the form; Delete asks twice.
+Each local start/end field has the resolved \texttt{UTC\ YYYY-MM-DD\ HH:MMZ} instant
+underneath, so the stored value is visible while typing. A malformed or
+nonexistent field shows \texttt{UTC\ -\/-}.
+
+It is \textbf{writable by default} (Phase 4b): the form saves through
+\texttt{editor\_store} → \texttt{Db::insertEvent} / \texttt{Db::updateEvent}, the latter a revision
+compare-and-swap. \texttt{-\/-read-only} keeps the old viewer contract, including
+"the database must already exist". External writes still appear within a
+second through \texttt{Db::dataVersion()}; a stale save is refused, not applied.
+
+\texttt{F12} writes a PNG of the current window, editor included, to the app\textquotesingle s data
+directory (\texttt{\textasciitilde{}/.local/share/klend\_ario} by default) or \texttt{-\/-screenshot-dir}.
+It renders the frame with present disabled, reads it back, then presents on the
+next pass --- presenting first lets the compositor recycle the image.
+
+\subsection{Screenshots}\label{screenshots}
+
+\texttt{F12} in the running app is the live path. The separate tool remains for
+fixtures and for machines with no display: \texttt{klend\_ario\_capture} renders fixture
+weeks through \texttt{VK\_EXT\_headless\_surface} and writes PNGs --- no window, no
+compositor, deterministic (the tool pins \texttt{TZ=UTC0}, so the clock labels are
+stable):
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ build/gui}
+\ExtensionTok{./klend\_ario\_capture} \AttributeTok{{-}{-}out}\NormalTok{ /tmp/shots          }\CommentTok{\# 1920x1080}
+\ExtensionTok{./klend\_ario\_capture} \AttributeTok{{-}{-}frame}\NormalTok{ 1280x720          }\CommentTok{\# full{-}bleed layout}
+\ExtensionTok{./klend\_ario\_capture} \AttributeTok{{-}{-}list}                    \CommentTok{\# scenario paths}
+\end{Highlighting}
+\end{Shaded}
+
+Scenarios: an empty week, a mixed week, sleep visible vs hidden, overlap
+density (two to four concurrent events plus one crossing midnight), and the
+editor in edit/new state.
+
+\subsection{Text}\label{text}
+
+The window draws text with \textbf{\texttt{RasterFont}}, not the legacy outline path:
+FreeType bakes true 8-bit coverage once per \texttt{(glyph,\ size,\ phase)} into an R8
+atlas, and each frame emits textured quads through \texttt{TextCanvas::useTextAtlas} +
+\texttt{vce::uploadTextAtlas} (the \textbf{Sharp} text path of the framework, 2026-12-19). That is the "Bézier outlines, cached" design; the outline
+path\textquotesingle s winding fill is \texttt{SS=1} and looks 1-bit. MTSDF is not used here --- the
+weekly view has fixed integer sizes, so per-size coverage is the right cache.
+
+\texttt{gui/src/text\_inputs} collects the codepoints and sizes \textbf{before} the scene is
+built, because \texttt{RasterFont::textWidth()} returns 0 for an unbaked cell. Sizes
+are clamped to the font\textquotesingle s generated \texttt{kMinReadableTextSizePx} (16 px for
+\texttt{ui.otf}), and the text clip gets a 0.30 em descent allowance so \texttt{p/g/y} are not
+cut. The full rationale, traps and capture checks are in
+\href{../essentialAgent/GUI.md}{\texttt{../essentialAgent/GUI.md}}.
+
+\subsection{Measuring the edit path}\label{measuring-the-edit-path}
+
+\texttt{klend\_ario\_edit\_bench} times what a Save actually does --- no window, no
+compositor, a throwaway database:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ build/gui }\KeywordTok{\&\&} \ExtensionTok{./klend\_ario\_edit\_bench} \AttributeTok{{-}{-}iterations}\NormalTok{ 500}
+\BuiltInTok{cd}\NormalTok{ build\_release/gui }\KeywordTok{\&\&} \ExtensionTok{./klend\_ario\_edit\_bench} \AttributeTok{{-}{-}iterations}\NormalTok{ 500   }\CommentTok{\# the number to quote}
+\end{Highlighting}
+\end{Shaded}
+
+It prints p50/p95 for open (plaintext and encrypted), \texttt{loadWeekModel},
+\texttt{saveEditorToDb} (insert and CAS update, each followed by the reload),
+\texttt{buildWeekScene}, \texttt{collectTextInputs} and \texttt{RasterFont::ensureGlyphs}. It asserts
+that the write landed and the revision moved, never a duration --- a wall-clock
+threshold in CTest would be flaky. The numbers and their caveats live in
+\href{../essentialAgent/GUI_PERFORMANCE.md}{\texttt{../essentialAgent/GUI\_PERFORMANCE.md}}
+§2.2. \texttt{-\/-keep} preserves the temp database, \texttt{-\/-dir} puts it somewhere specific.
+
+\subsection{Rules worth keeping}\label{rules-worth-keeping}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{A day is \texttt{{[}startUtc,\ endUtc)}, not 86,400 seconds.} The model is UTC but the
+  columns are local days, and a DST day is 23 or 25 hours. \texttt{dayTimeRect} took a
+  single day start and assumed a day length; that put every event after a DST
+  transition in the wrong place, twice a year, in some zones.
+\item
+  \textbf{Overlaps are a day-level question.} \texttt{layoutDay} clusters intervals and
+  splits each cluster into side-by-side slots. Touching intervals (\texttt{end\ ==\ start}) do not overlap, matching the half-open rule everywhere else.
+\item
+  \textbf{Short events keep their position.} Height stays proportional; labels are
+  tiered (time, then title, then nothing), so a five-minute event is a thin
+  coloured line at its true start rather than a box that lies about its duration.
+\item
+  \textbf{Hidden is a query, not a scene filter.} \texttt{-\/-hidden} chooses \texttt{Visibility::Any};
+  the scene draws what it is given. \texttt{EventType::Alarm} rows are reminders, not
+  blocks, so the scene skips those.
+\item
+  \textbf{The week label comes from the week.} A week containing 1 January is week 1
+  of the new year, even though its Sunday is in December.
+\item
+  \textbf{Colours live in core.} \texttt{styleFor} (hue/border) and \texttt{rgbForStyle} +
+  \texttt{textColorOn} (pixels) are core functions so the screen and any future print
+  agree. The GUI owns only chrome.
+\item
+  \textbf{Text is a separate renderer layer.} Every text op is batched after every
+  shape, regardless of issue order. When the modal is open the week\textquotesingle s text ops
+  are dropped, or day headers paint over the panel fill. The modal\textquotesingle s own text is
+  then the only text, on top of the dim/panel shapes.
+\item
+  \textbf{A save is compare-and-swap.} \texttt{editor\_store} sends the \texttt{Event.revision} the
+  form was opened with; a stale draft gets an error banner, not an overwrite.
+\item
+  \textbf{Local time is resolved, not parsed.} \texttt{localTimeToUtc} flags a
+  spring-forward gap and a fall-back repetition; an unchanged ambiguous field
+  keeps its original instant. \texttt{editor\_test} pins all three cases.
+\item
+  \textbf{The UTC hint is the save\textquotesingle s answer.} \texttt{editorUtcHint} resolves through the
+  same \texttt{resolveEditorField} as \texttt{buildEventFromEditor}, so the line under a time
+  field cannot preview a different instant than Save would store. Do not
+  re-parse the field text in the scene to build the hint.
+\item
+  \textbf{A screenshot must not present first.} \texttt{F12} renders with present disabled,
+  reads the image back, then re-enables present on the next frame. Reading a
+  presented image can copy recycled memory.
+\item
+  \textbf{Notes is single-line in the 4b form.} The storage model allows newlines and
+  the CLI/MCP do; the first GUI editor does not grow the box. Multiline is later
+  work, not a hidden data change.
+\end{itemize}
+
+\end{document}

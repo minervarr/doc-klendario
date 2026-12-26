@@ -1,0 +1,162 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{LAYOUT UPDATE 2026-12-26 (read before the table below)}\label{layout-update-2026-12-26-read-before-the-table-below}
+
+Applied after the split table below: \texttt{core/} was flattened into the root of \texttt{src\_Klendario} (\texttt{core/include} -\textgreater{} \texttt{include}, \texttt{core/src} -\textgreater{} \texttt{src}, \texttt{core/sql} -\textgreater{} \texttt{sql}; the target is still \texttt{klend\_ario\_core}, defined in the root \texttt{CMakeLists.txt}). \texttt{cli/\{CMakeLists.txt,src\}} and \texttt{mcp/\{CMakeLists.txt,src\}} (developer front ends) moved to \texttt{test\_Klendario/cli} and \texttt{test\_Klendario/mcp}. The submodule \texttt{libs/firstparty/archive\_engine} is now \texttt{libs/firstparty/src\_ArchiveEngine} (library flattened, no \texttt{core/}). \texttt{src\_Klendario/ESSENCE.tex} states the boundary. Build output of the CLI/MCP is under \texttt{build/cli}, \texttt{build/mcp} of \texttt{test\_Klendario}. This file and the other Markdown documents are still Markdown: converting them to \texttt{.tex} is a pending proposal.
+
+\section{SPLIT LAYOUT (read first)}\label{split-layout-read-first}
+
+This project (originally one repository, \texttt{Klend-ario}) is now split into three sibling repositories,
+with no history and nothing nested between them:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Old path (original repository) & New location \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{CMakeLists.txt}, \texttt{core/\{CMakeLists.txt,include,sql,src\}}, \texttt{cli/\{CMakeLists.txt,src\}}, \texttt{gui/\{CMakeLists.txt,src\}}, \texttt{mcp/\{CMakeLists.txt,src\}}, \texttt{alarm/\{CMakeLists.txt,src\}}, \texttt{libs/thirdparty/sqlite3mc}, \texttt{packaging/arch/PKGBUILD}, \texttt{scripts/} (build tool, without \texttt{scripts/tests}), \texttt{.gitignore}, submodules \texttt{libs/firstparty/archive\_engine} (now \texttt{src\_ArchiveEngine}), \texttt{libs/firstparty/pe-holiday-calc} (now \texttt{https://github.com/minervarr/src\_PeHolidayCalc.git}; its 7 suites moved to \texttt{test\_PeHolidayCalc} and are registered by \texttt{test\_Klendario} through \texttt{PEH\_TEST\_DIR}), \texttt{assets/fonts} & \texttt{src\_Klendario} (same paths) \\
+\texttt{core/tests}, \texttt{cli/tests}, \texttt{gui/tests}, \texttt{mcp/tests}, \texttt{alarm/tests}, \texttt{gui/tools/*}, \texttt{demo/*.py}, \texttt{scripts/tests}, \texttt{cmake/TestHelpers.cmake} & \texttt{test\_Klendario} (same relative paths; root \texttt{CMakeLists.txt} builds everything and registers the 37 ctest tests) \\
+\texttt{README.md}, \texttt{ROADMAP.md}, \texttt{AGENTS.md}, \texttt{merged.md}, \texttt{manifest.json}, \texttt{opencode.jsonc}, \texttt{essentialAgent/}, \texttt{docs/manual/}, \texttt{android/README.md}, \texttt{demo/README.md}, \texttt{gui/README.md}, \texttt{mcp/README.md} & \texttt{doc\_Klendario} (same paths) \\
+\texttt{git\_wrapper} (binary) & not in any repository: use the installed \texttt{git\_wrapper} (it has its own repository, \texttt{git\_Wrapper}) \\
+\end{longtable}
+}
+
+Build and test everything from the test repository:
+\texttt{cmake\ -S\ test\_Klendario\ -B\ build\ -G\ Ninja\ \&\&\ cmake\ -\/-build\ build\ \&\&\ ctest\ -\/-test-dir\ build}
+(add \texttt{-DKLEND\_BUILD\_GUI=ON} for the window, \texttt{klend\_ario\_capture} and \texttt{klend\_ario\_edit\_bench}).
+The application alone: \texttt{cmake\ -S\ src\_Klendario\ -B\ build\ -G\ Ninja} (submodules checked out).
+Where the text below says \texttt{build/cli/...}, with the test repository the binaries are under \texttt{build/klend\_src/...};
+commands such as \texttt{ctest} or the targets \texttt{*\_test} are now run from \texttt{test\_Klendario}. The engines (Vk canvas,
+font engine) are the sibling repositories \texttt{src\_VkCanvasLbLaw} and \texttt{src\_VulkanFontEngine} (override with
+\texttt{-DVK\_CANVAS\_DIR=} / \texttt{-DFONT\_ENGINE\_DIR=}). The text below is historical and has not been rewritten.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{AGENTS.md}\label{agentsmd}
+
+The full agent manual for this repository lives in \textbf{\texttt{essentialAgent/}}.
+Read \href{essentialAgent/README.md}{\texttt{essentialAgent/README.md}} first, then
+\href{essentialAgent/AGENTS.md}{\texttt{essentialAgent/AGENTS.md}}.
+
+The non-negotiables, so they apply even before you read further:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\texttt{core/} is portable} --- no OS SDK includes, no JNI, no \texttt{\#ifdef\ \_WIN32}, and
+  it must not know a frontend exists.
+\item
+  \textbf{The database lives in \texttt{arc::fs::layout("klend\_ario").state}} --- never in
+  \texttt{home}/\texttt{data}, never beside the executable.
+\item
+  \textbf{Never create the user\textquotesingle s directories} --- startup uses \texttt{LayoutScope::App};
+  Music/Downloads/Pictures/Documents are resolved from \texttt{user-dirs.dirs}, not
+  invented or created by opening a database.
+\item
+  \textbf{Namespace \texttt{klend\_ario::}; targets \texttt{klend\_ario\_core} / \texttt{klend\_ario\_cli}} ---
+  never reuse the \texttt{ae}, \texttt{arc}, or \texttt{vce} prefixes (they belong to sibling libs).
+\item
+  \textbf{CMake + Ninja only.} Tests are plain \texttt{assert()} binaries registered with
+  CTest, Debug-only.
+\item
+  \textbf{Errors are \texttt{arc::Result\textless{}T\textgreater{}} values}, not exceptions across modules.
+\item
+  \textbf{Holidays come from \texttt{pe\_holiday\_calc}} --- the first-party submodule at
+  \texttt{libs/firstparty/pe-holiday-calc} (\texttt{https://github.com/minervarr/src\_PeHolidayCalc.git}). Core exposes them through
+  \texttt{klend\_ario/holidays.hh} and adapts \texttt{std::optional} to \texttt{arc::Result}; never
+  duplicate date math, and never edit the submodule from the parent.
+\item
+  \textbf{Desktop-first} --- Linux is the only active platform; Android is deferred,
+  so no JNI/NDK/gradle work until Phase 7 is reopened.
+\item
+  \textbf{UTC and half-open days} --- store Unix seconds UTC; a day is \texttt{{[}0,\ 86400)};
+  local zones are display-only, and NTP belongs to the runtime.
+\item
+  \textbf{Performance first, but measured} --- SQLite stays until a benchmark beats it;
+  JSON is a candidate, not a decision.
+\item
+  \textbf{Captured requirements} --- notes, 10 h dynamic sleep, G-SHOCK sync, and NTP
+  are planned post-MVP; see \texttt{essentialAgent/REQUIREMENTS.md}. Do not build ahead.
+\item
+  \textbf{Commit/push with \texttt{./git\_wrapper}} --- submodules first, single identity, no
+  \texttt{Co-Authored-By} trailers.
+\item
+  \textbf{The demo is a consumer} --- \texttt{demo/klend\_ario\_demo.py} drives the built
+  binaries with a throwaway \texttt{-\/-db}; it never touches the real state DB, links
+  \texttt{core/}, or adds Python dependencies. See \texttt{essentialAgent/DEMO.md}.
+\item
+  \textbf{Stay in the current phase.} See \texttt{essentialAgent/PLAN.md}.
+\end{itemize}
+
+\end{document}

@@ -1,0 +1,435 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Openseek --- Final Plan (v3)}\label{openseek--final-plan-v3}
+
+\begin{quote}
+\textbf{Update 2026-10-16:} the newer product notes are captured in
+\href{essentialAgent/REQUIREMENTS.md}{\texttt{essentialAgent/REQUIREMENTS.md}}. They
+supersede this plan on \textbf{platform order} (desktop-first; Android deferred)
+and add a notes companion, a 10-hour automatic sleep window, G-SHOCK
+sleep/wake sync (research), NTP, and the SQLite-vs-JSON performance question.
+The rest of this document remains the product design; where it conflicts with
+the newer notes, those notes and \texttt{essentialAgent/} win.
+\end{quote}
+
+\subsection{0. One-line vision}\label{0-one-line-vision}
+
+A privacy-first, AI-native personal calendar: one encrypted SQLite file, synced via Syncthing, queried by an MCP server, rendered as a weekly 16:9 view, \textbf{desktop-first on Linux} (Android deferred), written in \textbf{native C++}.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{1. Locked decisions}\label{1-locked-decisions}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+\# & Decision \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Storage & \textbf{SQLite}, single file. \\
+Encryption & \textbf{SQLite3MultipleCiphers} (open source, C++, page-level AEAD). \\
+Event storage & \textbf{Individual rows} (one row per event) --- MCP-queryable. \\
+Sync & \textbf{Syncthing}, single file. \\
+MCP & \textbf{Read/write from day one}, minimal tool surface, permission tiers. \\
+AI client & \textbf{OpenCode} via local MCP server. \\
+Priority colors & \textbf{Violet (low) → Red (high)}. \\
+Urgency channel & \textbf{Border thickness} (importance = hue, urgency = border). \\
+Alarm stack & \textbf{libnotify + PipeWire} (Linux), \textbf{native} (Android). \\
+MVP & \textbf{Weekly view + sync}. \\
+Platform order & \textbf{Desktop-first (Linux)}; Android deferred (2026-10-16). \\
+Stack & \textbf{C++, all native.} \\
+Margins & 720p and below → \textbf{no margins}. FHD and up → \textbf{1cm-equivalent margins} on a 16cm×9cm baseline. \\
+Week starts & \textbf{Sunday.} \\
+Sleep hours & \textbf{24h format}, configurable, \textbf{hideable}. \\
+Alarm default & Two triggers: \textbf{T−offset} (e.g. −10 min) and \textbf{T=0}. \\
+nota1 bullets & \textbf{Directives for AI agents}, not product features. \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{2. Architecture}\label{2-architecture}
+
+\begin{verbatim}
+┌──────────────────────────────────────────────────┐
+│  UI Layer        Weekly view · Overlay · Print   │
+├──────────────────────────────────────────────────┤
+│  Alarm Engine    libnotify + PipeWire / Android  │
+├──────────────────────────────────────────────────┤
+│  Calendar Core   Events · Priority · Sleep       │
+├──────────────────────────────────────────────────┤
+│  Storage         SQLite + SQLite3MultipleCiphers │
+├──────────────────────────────────────────────────┤
+│  Sync            Syncthing (single file)         │
+├──────────────────────────────────────────────────┤
+│  Integration     MCP Server  →  OpenCode / AI    │
+└──────────────────────────────────────────────────┘
+\end{verbatim}
+
+All layers in \textbf{C++}. No framework. Platform abstractions only where the OS demands it (notifications, audio, filesystem paths).
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{3. Data model (SQLite schema, draft)}\label{3-data-model-sqlite-schema-draft}
+
+\textbf{Table \texttt{events}}
+
+\begin{verbatim}
+id            INTEGER PRIMARY KEY
+title         TEXT NOT NULL
+start_utc     INTEGER NOT NULL      -- Unix epoch, UTC
+end_utc       INTEGER NOT NULL
+type          TEXT NOT NULL         -- 'event' | 'sleep' | 'wake' | 'alarm'
+importance    INTEGER NOT NULL      -- 0..100, maps to hue (violet→red)
+urgency       INTEGER NOT NULL      -- 0..100, maps to border thickness
+alarm_offset  INTEGER DEFAULT 0     -- seconds before start
+hidden        INTEGER DEFAULT 0     -- 1 = hidden in weekly view (sleep blocks)
+notes         TEXT
+created_utc   INTEGER NOT NULL
+updated_utc   INTEGER NOT NULL
+\end{verbatim}
+
+\textbf{Table \texttt{meta}} --- schema version, user prefs (sleep window, week start, margins override), color spectrum anchors.
+
+\textbf{Table \texttt{alarms}} (optional, later) --- derived or independent alarms; kept separate so the alarm app can evolve independently.
+
+\textbf{Indices:} \texttt{(start\_utc,\ end\_utc)} for range queries, \texttt{(type)} for filtering.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{4. Priority \& urgency model}\label{4-priority--urgency-model}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Importance → hue.} Linear interpolation across the visible spectrum, \textbf{violet = 0 → red = 100}. Anchors stored in \texttt{meta} so you can tune them later without a schema change.
+\item
+  \textbf{Urgency → border thickness.} Thin (0) → thick (100). Same hue, no second color channel.
+\item
+  \textbf{Eisenhower semantics:}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Q1 (important + urgent): red hue, thick border.
+  \item
+    Q2 (important, not urgent): red hue, thin border.
+  \item
+    Q3 (urgent, not important): violet hue, thick border.
+  \item
+    Q4 (neither): violet hue, thin border.
+  \end{itemize}
+\end{itemize}
+
+Color and border are \textbf{independent axes}, which is the whole point.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{5. UI specification}\label{5-ui-specification}
+
+\subsubsection{5.1 Frame \& margins}\label{51-frame--margins}
+
+\begin{itemize}
+\tightlist
+\item
+  Design baseline: \textbf{16cm × 9cm}, 1cm margins → inner content area 14cm × 7cm.
+\item
+  \textbf{Scale factor} = screen width / 16cm-equivalent.
+\item
+  \textbf{\textless{} FHD} (720p class): margins suppressed, content fills screen edge-to-edge.
+\item
+  \textbf{≥ FHD}: margins drawn proportionally to the 1cm baseline.
+\item
+  All UI metrics expressed in \textbf{baseline units}, converted at render time.
+\end{itemize}
+
+\subsubsection{5.2 Weekly view}\label{52-weekly-view}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Week starts Sunday.}
+\item
+  Day headers: \texttt{S\ U\ ·\ M\ ·\ TU\ ·\ W\ ·\ TH\ ·\ F\ ·\ SA}.
+\item
+  \textbf{No left hour ruler.} Each day is a \textbf{mini-agenda column}.
+\item
+  Events = rectangles:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Width = column width (fixed).
+  \item
+    Height ∝ duration.
+  \item
+    Fill = importance hue.
+  \item
+    Border thickness = urgency.
+  \item
+    Start-time label above each rectangle.
+  \end{itemize}
+\item
+  After the last event of the day: \textbf{hatched rectangle} (45° lines) = "nothing else today."
+\item
+  \textbf{Sleep blocks} render like any event but can be \textbf{hidden} via the \texttt{hidden} flag → the view then shows only productive hours.
+\item
+  \textbf{Week counter} (ISO-style week + year) shown top of view.
+\end{itemize}
+
+\subsubsection{5.3 Left panel}\label{53-left-panel}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Navigation only} for v1. Filters, organizers, mini-month come later.
+\end{itemize}
+
+\subsubsection{5.4 Overlay}\label{54-overlay}
+
+\begin{itemize}
+\tightlist
+\item
+  Key event info drawn \textbf{over any application}, corner-anchored, minimal. Post-MVP.
+\end{itemize}
+
+\subsubsection{5.5 Print}\label{55-print}
+
+\begin{itemize}
+\tightlist
+\item
+  High-quality weekly export. Post-MVP.
+\end{itemize}
+
+\subsubsection{5.6 Responsive rules recap}\label{56-responsive-rules-recap}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Resolution & Margins & Notes \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+≤ 720p & None & Full-bleed. \\
+1080p & 1cm-equivalent & Standard. \\
+4K+ & 1cm-equivalent & Target quality. \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{6. Alarms}\label{6-alarms}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Two default triggers} per event: \textbf{T−offset} and \textbf{T=0}.
+\item
+  Offset configurable at creation (e.g. 10 min).
+\item
+  \textbf{Sleep / wake / sleep-duration} computed and alerted.
+\item
+  Linux: \textbf{libnotify} for notifications, \textbf{PipeWire} for sound.
+\item
+  Android: native notification + audio APIs.
+\item
+  Alarm engine runs as a \textbf{separate module} polling the calendar; it can be shipped as its own app later (per your note: "alarm app is a todo later").
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{7. MCP integration}\label{7-mcp-integration}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Local MCP server}, written in C++.
+\item
+  \textbf{Read/write from day one.}
+\item
+  \textbf{Minimal tool surface} --- start with:
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \texttt{list\_events(range)}
+  \item
+    \texttt{get\_event(id)}
+  \item
+    \texttt{create\_event(...)}
+  \item
+    \texttt{update\_event(id,\ ...)}
+  \item
+    \texttt{delete\_event(id)}
+  \end{itemize}
+\item
+  \textbf{Permission tiers} (read / write / destructive) implemented as a config flag, even if all are enabled now. This avoids a refactor later.
+\item
+  \textbf{OpenCode} connects via the \texttt{mcp} config block (local command type).
+\item
+  Context-token discipline: keep tools few and payloads small. Do not expose 30+ tools.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{8. Sync}\label{8-sync}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Syncthing} syncs the single encrypted SQLite file.
+\item
+  No server component. No cloud.
+\item
+  Conflict handling: SQLite + Syncthing can conflict on simultaneous writes; the plan is \textbf{last-writer-wins with a timestamp check at open}, and a documented policy for the rare conflict case. (This is the one area I\textquotesingle d flag for a dedicated design pass before implementation.)
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{9. Roadmap}\label{9-roadmap}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Phase & Deliverable & Status \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & Calendar Core + SQLite schema & \textbf{Next.} \\
+2 & Encryption + Syncthing sync & \\
+3 & Weekly UI (16:9, responsive, day columns) & \\
+4 & MCP server (read/write, minimal tools, tiers) & \\
+5 & OpenCode integration \& AI round-trip test & \\
+6 & Alarm engine (libnotify + PipeWire / Android) & \\
+7 & Overlay + high-res print & \\
+8 & Android client & \\
+9 & Tests over time & \\
+\end{longtable}
+}
+
+\textbf{MVP = Phases 1--3.}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{10. Agent directives (from nota1, kept separate from the product)}\label{10-agent-directives-from-nota1-kept-separate-from-the-product}
+
+These are instructions to the AI agents building Openseek, not features:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{AGENTS → Sumarse}: new agents join the project.
+\item
+  \textbf{Skill set}: maintain a defined skill inventory per agent.
+\item
+  \textbf{New commands}: add commands as the workflow grows.
+\item
+  \textbf{Custom agents}: specialized agents per subsystem.
+\item
+  \textbf{Do Tests overtime}: continuous testing, not one-shot.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{11. Open items (explicitly deferred, not blocking)}\label{11-open-items-explicitly-deferred-not-blocking}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Exact \textbf{spectrum anchor values} in \texttt{meta} (tune later; default violet→red linear).
+\item
+  \textbf{Sync conflict policy} details --- needs a short design pass before Phase 2 ships.
+\item
+  \textbf{Key management} for SQLite3MultipleCiphers (passphrase vs. keyfile) --- decide at Phase 2.
+\item
+  \textbf{Left panel} future content (filters/organizers) --- post-MVP.
+\item
+  \textbf{Alarm app} as a separate binary --- post-MVP.
+\item
+  \textbf{Android MCP transport} --- local vs. remote --- post-MVP.
+\end{enumerate}
+
+None of these block starting Phase 1.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{12. What to do next}\label{12-what-to-do-next}
+
+Start \textbf{Phase 1}: define the SQLite schema in a \texttt{schema.sql} file, write the C++ storage layer, and stand up a minimal CLI that can create, list, and delete events. That gives you a testable core before any UI exists.
+
+If you want, I can draft the \textbf{actual \texttt{schema.sql}} and a \textbf{minimal C++ storage interface header} as the first concrete artifacts of the project. Say the word and I\textquotesingle ll produce them.
+
+\end{document}

@@ -1,0 +1,549 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{pe-holiday-calc --- Peru public holidays (C++17)}\label{pe-holiday-calc--peru-public-holidays-c17}
+
+\begin{quote}
+\textbf{Agent/human maintainers:} read
+\href{essentialAgent/README.md}{\texttt{essentialAgent/README.md}} first. The Rust→C++17
+port is complete and the Rust crate has been removed; the portability and
+legal invariants live in \href{essentialAgent/}{\texttt{essentialAgent/}}.
+\end{quote}
+
+Dependency-free C++17 library with \textbf{Peru\textquotesingle s national public holidays}
+(\emph{feriados nacionales}) behind a provider registry, designed to remain usable
+from a plain Linux build and from an Android NDK build without changes.
+
+\begin{itemize}
+\tightlist
+\item
+  Standard library only --- no \texttt{chrono}, no third-party code. Easter is computed
+  with the Anonymous Gregorian (Meeus/Jones/Butcher) algorithm.
+\item
+  Pure integer date math: Julian Day Number + Sakamoto weekday. No \texttt{\textless{}ctime\textgreater{}}
+  and no timezone database.
+\item
+  Extensible: implement \texttt{klend\_ario::holidays::HolidayProvider}, call
+  \texttt{registerProvider} --- only Peru (\texttt{PE}) ships today.
+\item
+  C++17 only; no compiler extensions.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\PreprocessorTok{\#include }\ImportTok{\textless{}klend\_ario/holidays/holidays.hh\textgreater{}}
+
+\KeywordTok{using} \KeywordTok{namespace}\NormalTok{ klend\_ario}\OperatorTok{::}\NormalTok{holidays}\OperatorTok{;}
+
+\DataTypeTok{int}\NormalTok{ main}\OperatorTok{()} \OperatorTok{\{}
+    \AttributeTok{const} \KeywordTok{auto}\NormalTok{ holidays }\OperatorTok{=}\NormalTok{ holidaysFor}\OperatorTok{(}\StringTok{"PE"}\OperatorTok{,} \DecValTok{2026}\OperatorTok{);}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{holidays}\OperatorTok{.}\NormalTok{has\_value}\OperatorTok{());}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{holidays}\OperatorTok{{-}\textgreater{}}\NormalTok{size}\OperatorTok{()} \OperatorTok{==} \DecValTok{16}\OperatorTok{);}
+
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{isHoliday}\OperatorTok{(}\StringTok{"PE"}\OperatorTok{,}\NormalTok{ Date}\OperatorTok{::}\NormalTok{create}\OperatorTok{(}\DecValTok{2026}\OperatorTok{,} \DecValTok{7}\OperatorTok{,} \DecValTok{28}\OperatorTok{))} \OperatorTok{==} \BuiltInTok{std::}\NormalTok{optional}\OperatorTok{\textless{}}\DataTypeTok{bool}\OperatorTok{\textgreater{}(}\KeywordTok{true}\OperatorTok{));}
+    \OtherTok{assert}\OperatorTok{(}\NormalTok{holidayOn}\OperatorTok{(}\StringTok{"PE"}\OperatorTok{,}\NormalTok{ Date}\OperatorTok{::}\NormalTok{create}\OperatorTok{(}\DecValTok{2026}\OperatorTok{,} \DecValTok{7}\OperatorTok{,} \DecValTok{29}\OperatorTok{)){-}\textgreater{}}\NormalTok{name }\OperatorTok{==} \StringTok{"Fiestas Patrias"}\OperatorTok{);}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cmake} \AttributeTok{{-}B}\NormalTok{ build }\AttributeTok{{-}G}\NormalTok{ Ninja }\AttributeTok{{-}DCMAKE\_BUILD\_TYPE}\OperatorTok{=}\NormalTok{Debug}
+\ExtensionTok{ninja} \AttributeTok{{-}C}\NormalTok{ build}
+\ExtensionTok{ctest} \AttributeTok{{-}{-}test{-}dir}\NormalTok{ build }\AttributeTok{{-}{-}output{-}on{-}failure}
+\ExtensionTok{./build/peru}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{1. The data model}\label{1-the-data-model}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{struct}\NormalTok{ Holiday }\OperatorTok{\{}
+\NormalTok{    Date date}\OperatorTok{;}                        \CommentTok{// statutory date}
+    \BuiltInTok{std::}\NormalTok{string\_view name}\OperatorTok{;}            \CommentTok{// official (Spanish) name; non{-}owning}
+    \DataTypeTok{bool}\NormalTok{ nonWorking }\OperatorTok{=} \KeywordTok{true}\OperatorTok{;}           \CommentTok{// true = feriado, false = día no laborable}
+    \BuiltInTok{std::}\NormalTok{optional}\OperatorTok{\textless{}}\NormalTok{Date}\OperatorTok{\textgreater{}}\NormalTok{ observed}\OperatorTok{;}     \CommentTok{// day the rest is taken, when a country shifts it}
+\OperatorTok{\};}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\texttt{nonWorking\ ==\ true} --- \emph{feriado}}: mandatory paid rest for the private and
+  public sector (Decreto Legislativo 713, arts. 5--9). Working it without a
+  substitute day off entitles the worker to a 100 \% surcharge.
+\item
+  \textbf{\texttt{nonWorking\ ==\ false} --- \emph{día no laborable}}: declared per year by \emph{decreto
+  supremo}, normally only for the public sector, and the hours are made up.
+  \textbf{These are not general holidays} and are \emph{not} part of the built-in Peru
+  database; the flag exists so an application can still model them.
+\item
+  \textbf{\texttt{observed}}: for countries that shift a holiday to a nearby Monday (Chile,
+  Colombia, \ldots). Peru currently celebrates every national \emph{feriado} on its
+  statutory date, so the built-in provider always leaves it empty.
+\end{itemize}
+
+\texttt{Date} is a validated proleptic-Gregorian \texttt{\{\ int\ year;\ unsigned\ month,\ day;\ \}}
+with \texttt{constexpr} constructors, leap-year logic, weekday, ordinal day and
+Julian-day arithmetic. It is ordered chronologically, so holiday lists sort by
+date. Supported years are \texttt{1..=9999}; \texttt{Date::fromYmd} rejects everything else
+and \texttt{holidaysForYear} returns an empty list outside the range.
+
+The query API returns \texttt{std::optional} and never throws. Only
+\texttt{Date::create}/\texttt{Date::addDays} throw (\texttt{std::invalid\_argument} /
+\texttt{std::out\_of\_range}) on invalid \textbf{programmer} input; untrusted input uses
+\texttt{Date::fromYmd} / \texttt{Date::checkedAddDays}.
+
+\subsection{\texorpdfstring{2. Peru (\texttt{PE}) --- what is implemented}{2. Peru (PE) --- what is implemented}}\label{2-peru-pe--what-is-implemented}
+
+All 16 national \emph{feriados} of \textbf{Decreto Legislativo N.° 713, art. 6} (as
+amended), celebrated on their statutory date:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+Date & Name (official) & Legal source & In force since \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Jan 1 & Año Nuevo & DL 713 & always \\
+Easter −3 & Jueves Santo & DL 713 & always \\
+Easter −2 & Viernes Santo & DL 713 & always \\
+May 1 & Día del Trabajo & DL 713 & always \\
+Jun 7 & Batalla de Arica y Día de la Bandera & Ley 31788 (2023-06-15) & \textbf{2024} \\
+Jun 29 & San Pedro y San Pablo & DL 713 & always \\
+Jul 23 & Día de la Fuerza Aérea del Perú & Ley 31822 (2023-07-08) & \textbf{2023} \\
+Jul 28 & Fiestas Patrias & DL 713 & always \\
+Jul 29 & Fiestas Patrias & DL 713 & always \\
+Aug 6 & Batalla de Junín & Ley 31530 (2022-07-26) & \textbf{2022} \\
+Aug 30 & Santa Rosa de Lima & DL 713 & always \\
+Oct 8 & Combate de Angamos & DL 713 & always \\
+Nov 1 & Todos los Santos & DL 713 & always \\
+Dec 8 & Inmaculada Concepción & DL 713 & always \\
+Dec 9 & Batalla de Ayacucho & Ley 31381 (2021-12-31) & \textbf{2022} \\
+Dec 25 & Navidad del Señor & DL 713 & always \\
+\end{longtable}
+}
+
+Because a law cannot apply before it exists, the database is year-aware:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Year & Holidays & Why \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+≤ 2021 & 12 & base DL 713 list \\
+2022 & 14 & + Batalla de Junín, Batalla de Ayacucho \\
+2023 & 15 & + Día de la Fuerza Aérea del Perú \\
+≥ 2024 & 16 & + Batalla de Arica y Día de la Bandera (law published 2023-06-15, after June 7) \\
+\end{longtable}
+}
+
+Verified against the official calendars of 2022, 2024, 2025 and 2026 (see
+\hyperref[6-sources]{Sources}); \texttt{tests/pe\_official\_calendar\_test.cc} hard-codes those
+calendars, including the weekdays, as golden data.
+
+\subsubsection{API}\label{api}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Call & Returns \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{klend\_ario::holidays::holidaysFor("PE",\ year)} & \texttt{std::optional\textless{}std::vector\textless{}Holiday\textgreater{}\textgreater{}} \\
+\texttt{klend\_ario::holidays::isHoliday("PE",\ date)} & \texttt{std::optional\textless{}bool\textgreater{}} \\
+\texttt{klend\_ario::holidays::holidayOn("PE",\ date)} & \texttt{std::optional\textless{}Holiday\textgreater{}} \\
+\texttt{countries::pe::holidaysForYear(year)} & \texttt{std::vector\textless{}Holiday\textgreater{}} (direct, no registry) \\
+\texttt{countries::pe::forEachHoliday(year,\ visit)} & visitor, no \texttt{std::vector} \\
+\texttt{countries::pe::isHoliday(date)} / \texttt{holidayOn(date)} & direct queries \\
+\end{longtable}
+}
+
+The country code is matched case-insensitively and trimmed, so \texttt{"pe"} and
+\texttt{"\ PE\ "} work.
+
+\subsection{3. Architecture}\label{3-architecture}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{CMakeLists.txt                         C++17 + Ninja, explicit source lists}
+\NormalTok{cmake/TestHelpers.cmake                pe\_holiday\_add\_test(...)}
+\NormalTok{include/klend\_ario/holidays/}
+\NormalTok{    date.hh                            Date, Weekday — header{-}only, constexpr}
+\NormalTok{    easter.hh                          Meeus/Jones/Butcher + Holy Week}
+\NormalTok{    holiday.hh                         Holiday}
+\NormalTok{    provider.hh                        HolidayProvider interface}
+\NormalTok{    registry.hh                        RegistryError + global registry API}
+\NormalTok{    countries/pe.hh                    Peru provider + direct helpers}
+\NormalTok{    holidays.hh                        umbrella header}
+\NormalTok{src/provider.cc                        derived holidaysForYear/isHoliday/holidayOn}
+\NormalTok{src/registry.cc                        mutexed, process{-}global registry}
+\NormalTok{src/countries/pe.cc                    Peru rules, year gating, citations}
+\NormalTok{tests/                                 assert() + CTest suites}
+\NormalTok{examples/peru.cc                       runnable example (target \textasciigrave{}peru\textasciigrave{})}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{class}\NormalTok{ HolidayProvider }\OperatorTok{\{}
+  \KeywordTok{public}\OperatorTok{:}
+    \KeywordTok{virtual} \OperatorTok{\textasciitilde{}}\NormalTok{HolidayProvider}\OperatorTok{()} \OperatorTok{=} \ControlFlowTok{default}\OperatorTok{;}
+    \KeywordTok{virtual} \BuiltInTok{std::}\NormalTok{string\_view countryCode}\OperatorTok{()} \AttributeTok{const} \KeywordTok{noexcept} \OperatorTok{=} \DecValTok{0}\OperatorTok{;}   \CommentTok{// "PE"}
+    \KeywordTok{virtual} \BuiltInTok{std::}\NormalTok{string\_view displayName}\OperatorTok{()} \AttributeTok{const} \KeywordTok{noexcept}\OperatorTok{;}       \CommentTok{// defaults to code}
+    \KeywordTok{virtual} \DataTypeTok{void}\NormalTok{ forEachHoliday}\OperatorTok{(}
+        \DataTypeTok{int}\NormalTok{ year}\OperatorTok{,} \AttributeTok{const} \BuiltInTok{std::}\NormalTok{function}\OperatorTok{\textless{}}\DataTypeTok{void}\OperatorTok{(}\AttributeTok{const}\NormalTok{ Holiday}\OperatorTok{\&)\textgreater{}\&}\NormalTok{ visit}\OperatorTok{)} \AttributeTok{const} \OperatorTok{=} \DecValTok{0}\OperatorTok{;}
+    \BuiltInTok{std::}\NormalTok{vector}\OperatorTok{\textless{}}\NormalTok{Holiday}\OperatorTok{\textgreater{}}\NormalTok{ holidaysForYear}\OperatorTok{(}\DataTypeTok{int}\NormalTok{ year}\OperatorTok{)} \AttributeTok{const}\OperatorTok{;}        \CommentTok{// derived}
+    \DataTypeTok{bool}\NormalTok{ isHoliday}\OperatorTok{(}\AttributeTok{const}\NormalTok{ Date}\OperatorTok{\&}\NormalTok{ date}\OperatorTok{)} \AttributeTok{const}\OperatorTok{;}                      \CommentTok{// derived}
+    \BuiltInTok{std::}\NormalTok{optional}\OperatorTok{\textless{}}\NormalTok{Holiday}\OperatorTok{\textgreater{}}\NormalTok{ holidayOn}\OperatorTok{(}\AttributeTok{const}\NormalTok{ Date}\OperatorTok{\&}\NormalTok{ date}\OperatorTok{)} \AttributeTok{const}\OperatorTok{;}    \CommentTok{// derived}
+\OperatorTok{\};}
+\end{Highlighting}
+\end{Shaded}
+
+Only \texttt{countryCode} + \texttt{forEachHoliday} must be written: the allocating helpers
+are derived from the visitor, so a provider cannot disagree with itself.
+
+The registry is a process-global \texttt{std::vector\textless{}const\ HolidayProvider*\textgreater{}} behind a
+\texttt{std::mutex}, with lazy built-in registration. \texttt{registerProvider} \textbf{replaces}
+an existing provider with the same code; a provider registered before the first
+lookup always wins over the built-in (so consumers can override \texttt{PE}), and
+built-ins never clobber it. Registration and lookup are thread-safe.
+
+\subsection{\texorpdfstring{4. Adding another country (example: \texttt{CL})}{4. Adding another country (example: CL)}}\label{4-adding-another-country-example-cl}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Write the provider} --- \texttt{include/klend\_ario/holidays/countries/cl.hh} plus
+  \texttt{src/countries/cl.cc}:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\KeywordTok{class}\NormalTok{ Chile }\KeywordTok{final} \OperatorTok{:} \KeywordTok{public}\NormalTok{ HolidayProvider }\OperatorTok{\{}
+  \KeywordTok{public}\OperatorTok{:}
+    \BuiltInTok{std::}\NormalTok{string\_view countryCode}\OperatorTok{()} \AttributeTok{const} \KeywordTok{noexcept} \KeywordTok{override} \OperatorTok{\{} \ControlFlowTok{return} \StringTok{"CL"}\OperatorTok{;} \OperatorTok{\}}
+    \BuiltInTok{std::}\NormalTok{string\_view displayName}\OperatorTok{()} \AttributeTok{const} \KeywordTok{noexcept} \KeywordTok{override} \OperatorTok{\{} \ControlFlowTok{return} \StringTok{"Chile"}\OperatorTok{;} \OperatorTok{\}}
+    \DataTypeTok{void}\NormalTok{ forEachHoliday}\OperatorTok{(}
+        \DataTypeTok{int}\NormalTok{ year}\OperatorTok{,} \AttributeTok{const} \BuiltInTok{std::}\NormalTok{function}\OperatorTok{\textless{}}\DataTypeTok{void}\OperatorTok{(}\AttributeTok{const}\NormalTok{ Holiday}\OperatorTok{\&)\textgreater{}\&}\NormalTok{ visit}\OperatorTok{)} \AttributeTok{const} \KeywordTok{override}\OperatorTok{;}
+\OperatorTok{\};}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DataTypeTok{void}\NormalTok{ Chile}\OperatorTok{::}\NormalTok{forEachHoliday}\OperatorTok{(}
+    \DataTypeTok{int}\NormalTok{ year}\OperatorTok{,} \AttributeTok{const} \BuiltInTok{std::}\NormalTok{function}\OperatorTok{\textless{}}\DataTypeTok{void}\OperatorTok{(}\AttributeTok{const}\NormalTok{ Holiday}\OperatorTok{\&)\textgreater{}\&}\NormalTok{ visit}\OperatorTok{)} \AttributeTok{const} \OperatorTok{\{}
+    \CommentTok{// Chile\textquotesingle{}s legal basis is Ley 19.973 (feriados) and Ley 20.215 (Monday}
+    \CommentTok{// shifting). Verify every date against the official source}
+    \CommentTok{// (feriados.cl / Diario Oficial) before shipping.}
+    \ControlFlowTok{if} \OperatorTok{(}\AttributeTok{const} \KeywordTok{auto}\NormalTok{ date }\OperatorTok{=}\NormalTok{ Date}\OperatorTok{::}\NormalTok{fromYmd}\OperatorTok{(}\NormalTok{year}\OperatorTok{,} \DecValTok{1}\OperatorTok{,} \DecValTok{1}\OperatorTok{))} \OperatorTok{\{}
+\NormalTok{        visit}\OperatorTok{(}\NormalTok{Holiday}\OperatorTok{(*}\NormalTok{date}\OperatorTok{,} \StringTok{"Año Nuevo"}\OperatorTok{));}
+    \OperatorTok{\}}
+    \CommentTok{// For shifted holidays keep the statutory date in \textasciigrave{}date\textasciigrave{} and put the}
+    \CommentTok{// real day off in \textasciigrave{}observed\textasciigrave{}:}
+    \CommentTok{//   visit(Holiday(jun29, "San Pedro y San Pablo")}
+    \CommentTok{//             .withObserved(nextMondayOrSame(jun29)));}
+\OperatorTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+  \texttt{Date::addDays} and \texttt{Date::weekday()} are enough for Monday-shift rules
+  (see \texttt{tests/custom\_provider\_test.cc} for a worked example).
+\item
+  \textbf{Register the source} in \texttt{CMakeLists.txt} under \texttt{pe\_holiday\_calc}
+  (explicit list, no globs) and add a static provider to the built-in table
+  in \texttt{src/registry.cc}.
+\item
+  \textbf{Tests} --- copy \texttt{tests/pe\_official\_calendar\_test.cc}, replace the golden
+  calendars with the official \texttt{CL} ones, and add year-gating tests if the
+  country\textquotesingle s holidays changed over the years.
+\end{enumerate}
+
+No changes to \texttt{Date}, \texttt{Holiday}, the interface or the registry are ever needed.
+
+\subsection{5. Portability and lifetime notes}\label{5-portability-and-lifetime-notes}
+
+\begin{itemize}
+\tightlist
+\item
+  No OS headers, no JNI, no platform \texttt{\#ifdef}s, no filesystem, no network, no
+  logging. The library compiles unchanged for Linux and the Android NDK.
+\item
+  \texttt{std::mutex} requires C++17 threads; link the library (CMake already adds
+  \texttt{Threads::Threads}).
+\item
+  \textbf{\texttt{Holiday::name} is a \texttt{std::string\_view}.} Built-in names are string
+  literals; a consumer that builds a dynamic name must keep the backing
+  \texttt{std::string} alive for as long as the \texttt{Holiday} is used, or copy it.
+\item
+  \textbf{Providers must outlive the registry.} \texttt{registerProvider} stores a pointer;
+  use a static/global/provider with static storage duration.
+\item
+  \textbf{The registry is process-global.} A consumer provider registered first wins
+  over the built-in for the same code, and \texttt{init()} is idempotent.
+\item
+  \textbf{Error policy.} \texttt{holidaysFor}, \texttt{isHoliday}, \texttt{holidayOn}, \texttt{providerFor} and
+  \texttt{registerProvider} return \texttt{std::optional} and never throw. When consumed by
+  \texttt{klend\_ario\_core}, adapt \texttt{std::optional} to \texttt{arc::Result} at the boundary;
+  do not let exceptions cross the module boundary.
+\item
+  \textbf{Output.} \texttt{Date} is \texttt{YYYY-MM-DD}; \texttt{Holiday::toString()} adds the name,
+  \texttt{(observado\ el\ YYYY-MM-DD)} when shifted, and \texttt{{[}día\ no\ laborable{]}} when the
+  entry is not a \emph{feriado}.
+\end{itemize}
+
+\subsection{6. Sources}\label{6-sources}
+
+All of the following were accessed on \textbf{2026-10-11}:
+
+\begin{itemize}
+\tightlist
+\item
+  gob.pe --- official holiday platform: \url{https://www.gob.pe/feriados} and
+  historical years: \url{https://www.gob.pe/feriados/historicos}
+\item
+  Decreto Legislativo N.° 713 (original text, art. 6--9):
+  \url{https://www.leyes.congreso.gob.pe/Documentos/DecretosLegislativos/00713.pdf}
+\item
+  Consolidated DL 713 (arts. 6 and 7 as currently in force):
+  \url{https://diariooficial.elperuano.pe/Normas/obtenerDocumento?idNorma=110007}
+\item
+  Ley N.° 31788 (Jun 7): \url{https://busquedas.elperuano.pe/dispositivo/NL/2187453-1}
+\item
+  Ley N.° 31822 (Jul 23): \url{https://lpderecho.pe/ley-31822-feriado-nacional-23-julio-dia-fuerza-aerea-peru}
+\item
+  Ley N.° 31530 (Aug 6): \url{https://elperuano.pe/noticia/173461-atencion-declaran-el-6-de-agosto-feriado-en-conmemoracion-de-la-batalla-de-junin}
+\item
+  Ley N.° 31381 (Dec 9): \url{https://lpderecho.pe/ley-31381-feriado-9-diciembre-batalla-ayacucho}
+\item
+  El Peruano, "el domingo 7 de junio será feriado nacional":
+  \url{https://elperuano.pe/noticia/295797-atencion-el-domingo-7-de-junio-sera-feriado-nacional-en-peru}
+\item
+  El Peruano, history of the \emph{traslado a los lunes} rule:
+  \url{https://elperuano.pe/noticia/303063-feriados-decision-sobre-traslado-de-descansos-debe-garantizar-la-previsibilidad-del-calendario-laboral}
+\end{itemize}
+
+\subsection{7. Assumptions and flagged uncertainties}\label{7-assumptions-and-flagged-uncertainties}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{No Monday shifting for Peru.} DL 713 art. 7 was replaced by Ley N.° 26331
+  (1994) with \emph{"Los feriados establecidos en el artículo anterior se celebrarán
+  en la fecha respectiva"}; only non-national/gremial holidays move to Monday.
+  Hence \texttt{observed\ ==\ std::nullopt} for every \texttt{PE} entry. Flagged because the
+  \emph{original} 1991 text of art. 7 did shift holidays, and some mirrors still
+  show it.
+\item
+  \textbf{2027 reform is not implemented.} The Executive announced (Aug 2026) that
+  holidays falling Tue--Fri would move to the nearest Monday from 2027, but as
+  of 2026-10-07 Congress had \textbf{not} granted the faculties, so no such rule is
+  in force. If it becomes law, only \texttt{src/countries/pe.cc} needs updating.
+\item
+  \textbf{Effective years.} Jun 7 ∈ 2024+, Jul 23 ∈ 2023+, Aug 6 and Dec 9 ∈ 2022+,
+  derived from publication dates of Leyes 31788 / 31822 / 31530 / 31381 and
+  confirmed against the official 2022 (14 holidays) and 2024 (16) calendars.
+\item
+  \textbf{June 7, 2023 was not a holiday} even though the law exists: it was
+  published on 2023-06-15, after that date had passed (El Peruano:
+  \emph{"Por primera vez \ldots{} el 07/06/2024"}).
+\item
+  \textbf{\emph{Días no laborables} are excluded.} Example dates deliberately tested as
+  \emph{non}-holidays: 2022-01-03, 2022-05-02, 2023-10-09, 2024-12-30, 2024-12-31,
+  2025-05-02, 2026-01-02, 2026-07-27, 2026-11-02. If your app needs them,
+  model them with \texttt{Holiday::nonWorkingDay} or a custom provider; \emph{día no
+  laborable} ≠ \emph{feriado} (different pay rules: no 100 \% surcharge).
+\item
+  \textbf{Regional/local \emph{feriados} and \emph{feriados regionales compensables} are
+  excluded} (e.g. Tacna, Huánuco, Loreto). The registry design allows adding
+  scope later; the \texttt{Holiday} type currently has no region field.
+\item
+  \textbf{One-off non-working days are excluded} (election days, census days, and
+  similar). The 2026-06-07 election coincided with a \emph{feriado}, which changes
+  nothing for this library.
+\item
+  \textbf{Easter range.} Western (Gregorian) Easter, computus documented for
+  1583--4099. Outside that range the two movable holidays are skipped and the
+  fixed ones are still returned.
+\item
+  \textbf{Some consolidation pages of DL 713 show an older art. 6} that lacks
+  Jul 23 (Ley 31822 is listed in the amendment chain but the snippet omits the
+  line). The date is nevertheless in force: the law PDF, the Andina/El Peruano
+  coverage, and the official 2023--2026 calendars all include it.
+\item
+  \textbf{Not legal or payroll advice.} For payroll or billing, re-verify against
+  the Diario Oficial \emph{El Peruano} and the \emph{decretos supremos} of the year in
+  question.
+\end{enumerate}
+
+\subsection{8. Tests}\label{8-tests}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cmake} \AttributeTok{{-}B}\NormalTok{ build }\AttributeTok{{-}G}\NormalTok{ Ninja }\AttributeTok{{-}DCMAKE\_BUILD\_TYPE}\OperatorTok{=}\NormalTok{Debug}
+\ExtensionTok{ninja} \AttributeTok{{-}C}\NormalTok{ build}
+\ExtensionTok{ctest} \AttributeTok{{-}{-}test{-}dir}\NormalTok{ build }\AttributeTok{{-}{-}output{-}on{-}failure}
+\end{Highlighting}
+\end{Shaded}
+
+Tests are Debug-only: a Release configure builds the library and example but
+no test targets. Seven suites, plain \texttt{assert()} binaries registered with CTest:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{date\_test} --- leap years, invalid dates, weekday anchors, JDN round-trips,
+  day arithmetic, ordering, formatting.
+\item
+  \texttt{easter\_test} --- 39 reference Easters (2000--2035 plus 1943/2038/2285, incl. the
+  earliest possible Mar 22 and latest possible Apr 25), plus a full 1583--4099
+  sweep asserting Sundays and the Mar 22 -- Apr 25 window.
+\item
+  \texttt{holiday\_test} --- constructors, \texttt{observed} semantics, ordering, text output.
+\item
+  \texttt{registry\_test} --- trait defaults, override/replace semantics, invalid codes,
+  case-insensitive lookup, 8-thread concurrent registration, built-in
+  protection.
+\item
+  \texttt{custom\_provider\_test} --- registering a demo \texttt{CL} provider, \texttt{observed}
+  Monday-shifting, consumer override of the built-in \texttt{PE} provider (last).
+\item
+  \texttt{pe\_test} --- golden 2022/2024/2025/2026 calendars with names and weekdays,
+  counts, year gating, \emph{día no laborable} negatives, and an exhaustive
+  1--9999 invariant sweep.
+\item
+  \texttt{pe\_official\_calendar\_test} --- registry-reachable \texttt{PE}, official 2025/2026
+  calendars, \emph{día no laborable} negatives, day-by-day sweep, and a 2024--2120
+  stability check.
+\end{itemize}
+
+\subsubsection{Parity note}\label{parity-note}
+
+The port was verified against the Rust source and its hard-coded golden tests.
+The executable Rust/C++ parity dump (and \texttt{cargo\ test}) could \textbf{not} be run
+because the Rust toolchain is not installed in this environment; the exhaustive
+1--9999 C++ invariant sweep in \texttt{pe\_test} is the substitute. Do not claim a
+byte-identical Rust/C++ dump was run.
+
+\subsection{9. License}\label{9-license}
+
+MIT OR Apache-2.0.
+
+\end{document}

@@ -1,0 +1,108 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{android/ --- the Android platform layer (Phase 7)}\label{android--the-android-platform-layer-phase-7}
+
+\textbf{Status: not started, and not buildable on the machine that has written
+everything before it} --- an Android build needs the NDK, the SDK and Gradle,
+none of which were present. Nothing here is faked: this file is the plan, kept
+so the layer is not designed twice.
+
+\subsection{\texorpdfstring{The shape (already decided, see \texttt{../essentialAgent/MEMORY.md})}{The shape (already decided, see ../essentialAgent/MEMORY.md)}}\label{the-shape-already-decided-see-essentialagentmemorymd}
+
+Android is a \textbf{third frontend}, not a third app. Exactly what has to differ:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{The private directory is pushed in, not derived.} \texttt{arc::fs} cannot know
+  \texttt{/data/user/0/\textless{}pkg\textgreater{}/files} --- it carries the package name and the user id --- so
+  the platform layer calls \texttt{arc::fs::setPlatformDirs()} once, before any
+  \texttt{arc::fs::layout()} call, with \texttt{ANativeActivity::internalDataPath} (or
+  \texttt{getFilesDir()}) and \texttt{Environment.getExternalStorageDirectory()}. With
+  neither supplied \texttt{arc\_fs} still works; this makes the state directory land in
+  real ext4 instead of the FUSE mount. That split is why the database is in
+  \texttt{state} at all.
+\item
+  \textbf{Storage permission.} Reading/writing the user-visible \texttt{home} tree on
+  shared storage needs the runtime permission; the app must not assume it.
+\item
+  \textbf{The same \texttt{core/}.} Not one line of core changes --- that is the invariant the
+  whole split exists to protect (\texttt{core/} has no JNI, no \texttt{\_\_ANDROID\_\_}). The
+  Android layer links the same \texttt{klend\_ario\_core}, the GUI renders the same
+  \texttt{gui/week\_layout} geometry, and the CLI\textquotesingle s and MCP server\textquotesingle s logic is unchanged.
+\end{enumerate}
+
+\subsection{What the build will look like}\label{what-the-build-will-look-like}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{android/CMakeLists.txt} reaching \textbf{up} into \texttt{../core} and \texttt{../gui}, the way
+  Matrix\_Player\textquotesingle s Android build reaches into its own tree.
+\item
+  Gradle + the NDK, one \texttt{main.cc} that constructs the app and hands it an
+  Android host (the \texttt{app\_shell} shape), and the JNI glue for \texttt{setPlatformDirs}
+  and the storage permission.
+\item
+  The \texttt{SQLite3MultipleCiphers} amalgamation cross-compiles as-is (it is plain C).
+\end{itemize}
+
+Do this where an SDK exists, and keep every pure decision it makes assertable in
+\texttt{core/}\textquotesingle s and \texttt{gui/}\textquotesingle s tests, which is where they already are.
+
+\end{document}

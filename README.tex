@@ -1,0 +1,348 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Klend-ario}\label{klend-ario}
+
+A privacy-first, AI-native personal calendar: one encrypted SQLite file, synced
+by Syncthing, queried through an MCP server, rendered as a weekly 16:9 view.
+Written natively in \textbf{C++17}, \textbf{desktop-first on Linux}; Android is deferred.
+
+The product design is \href{merged.md}{\texttt{merged.md}} (\emph{"Openseek --- Final Plan (v3)"}).
+The how-we-build-it manual --- what, why, rules, plan, testing --- lives in
+\href{essentialAgent/README.md}{\texttt{essentialAgent/}}. \textbf{Read that first.}
+The forward-looking release ladder is \href{ROADMAP.md}{\texttt{ROADMAP.md}}; the detailed
+phase tracker is \href{essentialAgent/PLAN.md}{\texttt{essentialAgent/PLAN.md}}.
+
+\subsection{Scope and captured requirements}\label{scope-and-captured-requirements}
+
+The 2026-10-16 product notes are recorded in
+\href{essentialAgent/REQUIREMENTS.md}{\texttt{essentialAgent/REQUIREMENTS.md}}: desktop
+first, UTC with local time as a display, a notes companion keyed to events, a
+10-hour automatic sleep window, G-SHOCK sleep/wake sync (research), NTP, and the
+SQLite-vs-JSON performance question. SQLite remains the store until a benchmark
+says otherwise; encryption stays in place.
+
+\subsection{Build}\label{build}
+
+CMake + Ninja only. Configure once, then build:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cmake} \AttributeTok{{-}B}\NormalTok{ build }\AttributeTok{{-}G}\NormalTok{ Ninja }\AttributeTok{{-}DCMAKE\_BUILD\_TYPE}\OperatorTok{=}\NormalTok{Debug}
+\ExtensionTok{ninja} \AttributeTok{{-}C}\NormalTok{ build}
+\end{Highlighting}
+\end{Shaded}
+
+The friendly front end (a stdlib-only Python zipapp) drives the same build and
+turns on the weekly view where its prerequisites exist:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./scripts/build.sh}                      \CommentTok{\# Debug into build/ (tests included)}
+\ExtensionTok{./scripts/build.sh}\NormalTok{ build }\AttributeTok{{-}{-}release}      \CommentTok{\# Release into build\_release/}
+\ExtensionTok{./scripts/klend\_ario\_builder.pyz}        \CommentTok{\# interactive menu}
+\ExtensionTok{./scripts/klend\_ario\_builder.pyz}\NormalTok{ build }\AttributeTok{{-}{-}gui}      \CommentTok{\# force the weekly view}
+\ExtensionTok{./scripts/klend\_ario\_builder.pyz}\NormalTok{ build }\AttributeTok{{-}{-}no{-}gui}   \CommentTok{\# skip it}
+\end{Highlighting}
+\end{Shaded}
+
+The GUI needs the Vulkan SDK (and \texttt{slangc}), plus the Wayland/xkb development
+packages; the tool probes for them and passes \texttt{-DKLEND\_BUILD\_GUI=ON} when they
+are present. The CMake option itself defaults to OFF so a machine without them
+still configures and tests the app.
+
+\subsection{Test}\label{test}
+
+Tests are plain \texttt{assert()} binaries registered with CTest, built Debug-only:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{ctest} \AttributeTok{{-}{-}test{-}dir}\NormalTok{ build }\AttributeTok{{-}{-}output{-}on{-}failure}
+\end{Highlighting}
+\end{Shaded}
+
+The CLI uses three exit codes: \texttt{0} success, \texttt{1} a failed operation or invalid
+data, and \texttt{2} a command-line usage error. \texttt{doctor} uses \texttt{1} for a warn/fail
+report; \texttt{import} uses \texttt{1} for a bad file.
+
+\subsection{Run}\label{run}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{./build/cli/klend\_ario\_cli} \AttributeTok{{-}{-}help}
+\ExtensionTok{./build/cli/klend\_ario\_cli} \AttributeTok{{-}{-}version}
+\ExtensionTok{./build/cli/klend\_ario\_cli}\NormalTok{ help add}
+\ExtensionTok{./build/cli/klend\_ario\_cli}\NormalTok{ add }\StringTok{"Standup"} \AttributeTok{{-}{-}start}\NormalTok{ today+9h }\AttributeTok{{-}{-}duration}\NormalTok{ 30m}
+\ExtensionTok{./build/cli/klend\_ario\_cli}\NormalTok{ today }\AttributeTok{{-}{-}format}\NormalTok{ table}
+\ExtensionTok{./build/cli/klend\_ario\_cli}\NormalTok{ week}
+\ExtensionTok{./build/cli/klend\_ario\_cli}\NormalTok{ next}
+\ExtensionTok{./build/cli/klend\_ario\_cli}\NormalTok{ agenda }\AttributeTok{{-}{-}days}\NormalTok{ 3}
+\ExtensionTok{./build/cli/klend\_ario\_cli}\NormalTok{ search }\StringTok{"standup"}
+\ExtensionTok{./build/cli/klend\_ario\_cli}\NormalTok{ conflicts}
+\ExtensionTok{./build/cli/klend\_ario\_cli}\NormalTok{ free }\AttributeTok{{-}{-}min{-}duration}\NormalTok{ 45m}
+\ExtensionTok{./build/cli/klend\_ario\_cli}\NormalTok{ alarms }\AttributeTok{{-}{-}limit}\NormalTok{ 5}
+\ExtensionTok{./build/cli/klend\_ario\_cli}\NormalTok{ stats}
+\ExtensionTok{./build/cli/klend\_ario\_cli}\NormalTok{ doctor}
+\ExtensionTok{./build/cli/klend\_ario\_cli}\NormalTok{ export }\AttributeTok{{-}{-}format}\NormalTok{ csv }\OperatorTok{\textgreater{}}\NormalTok{ backup.csv}
+\ExtensionTok{./build/cli/klend\_ario\_cli}\NormalTok{ export }\AttributeTok{{-}{-}format}\NormalTok{ ics }\OperatorTok{\textgreater{}}\NormalTok{ calendar.ics}
+\ExtensionTok{./build/cli/klend\_ario\_cli}\NormalTok{ import backup.csv}
+\ExtensionTok{./build/cli/klend\_ario\_cli}\NormalTok{ import backup.csv }\AttributeTok{{-}{-}replace} \AttributeTok{{-}{-}preserve{-}ids}
+\ExtensionTok{./build/cli/klend\_ario\_cli}\NormalTok{ completion bash}
+\ExtensionTok{./build/cli/klend\_ario\_cli}\NormalTok{ list }\AttributeTok{{-}{-}from}\NormalTok{ today }\AttributeTok{{-}{-}to}\NormalTok{ today+7d }\AttributeTok{{-}{-}min{-}importance}\NormalTok{ 70}
+\ExtensionTok{./build/cli/klend\_ario\_cli}\NormalTok{ edit 1 }\AttributeTok{{-}{-}shift}\NormalTok{ 1h}
+\ExtensionTok{./build/cli/klend\_ario\_cli}\NormalTok{ holidays }\AttributeTok{{-}{-}year}\NormalTok{ 2026 }\AttributeTok{{-}{-}format}\NormalTok{ csv}
+\end{Highlighting}
+\end{Shaded}
+
+Completion is generated, not installed globally:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# bash}
+\BuiltInTok{source} \OperatorTok{\textless{}(}\ExtensionTok{./build/cli/klend\_ario\_cli}\NormalTok{ completion bash}\OperatorTok{)}
+
+\CommentTok{\# zsh (after compinit)}
+\BuiltInTok{source} \OperatorTok{\textless{}(}\ExtensionTok{./build/cli/klend\_ario\_cli}\NormalTok{ completion zsh}\OperatorTok{)}
+
+\CommentTok{\# fish}
+\ExtensionTok{./build/cli/klend\_ario\_cli}\NormalTok{ completion fish }\KeywordTok{|} \BuiltInTok{source}
+\end{Highlighting}
+\end{Shaded}
+
+Instants are UTC. Absolute ISO-8601 (\texttt{2026-10-16T09:00:00Z}), date-only
+(\texttt{2026-10-16}), relative words (\texttt{now}, \texttt{today}, \texttt{tomorrow}, \texttt{week},
+\texttt{sunday..saturday}) and offsets (\texttt{today+2h}, \texttt{+90m}) all work. For views,
+\texttt{-\/-format} is \texttt{text}, \texttt{table}, \texttt{json}, \texttt{csv}, or \texttt{tsv}; \texttt{-\/-json} remains an
+alias. Flags are scoped to the verbs that use them: an unrelated option is a
+usage error, not a silent no-op.
+
+\texttt{today}, \texttt{week}, \texttt{next} and \texttt{agenda} show visible rows by default (hidden sleep
+blocks stay out of the view); \texttt{list} and \texttt{search} include them so they can be
+found and edited. Override with \texttt{-\/-visible}, \texttt{-\/-hidden-only}, or
+\texttt{-\/-include-hidden}. Search is a literal, case-insensitive substring of title and
+notes --- \texttt{\%} and \texttt{\_} are ordinary characters, and \texttt{next} includes an event that
+is already underway.
+
+\texttt{conflicts} reports pairwise overlaps (alarm rows are reminders, not blocks);
+\texttt{free} merges busy time and lists the gaps; \texttt{alarms} lists T-offset and T=0
+triggers. Alarms include hidden rows by default --- hiding a sleep block in the
+weekly view does not cancel its wake-up.
+
+\texttt{stats} summarizes all rows by default (narrow with \texttt{-\/-from}/\texttt{-\/-to}/\texttt{-\/-type});
+\texttt{doctor} is a read-only health report and exits \texttt{1} when it finds a warning
+(Syncthing conflict copy, missing marker, bad schema version, or corrupt data).
+
+\texttt{export} writes stdout, all rows and all time by default. Its \texttt{-\/-format} is
+\texttt{csv}, \texttt{jsonl}, or \texttt{ics}: CSV/JSONL carry every stored field, while ICS is
+one-way interoperability (UTC events, a \texttt{VALARM} for the offset). \texttt{import}
+reads the same CSV/JSONL shape and appends with fresh ids by default;
+\texttt{-\/-replace} restores in one transaction, \texttt{-\/-preserve-ids} keeps ids, and
+\texttt{-\/-dry-run} only validates. The whole file is parsed before anything is
+written, and empty input is rejected.
+
+\texttt{doctor} and \texttt{export} open the database read-only and never create or migrate
+a file. An explicit \texttt{-\/-db} on a read-only view must already exist too; view
+verbs may still create the default state path on first use. \texttt{completion\ bash\textbar{}zsh\textbar{}fish} prints a script for your shell.
+
+The CLI feature set is frozen as of 2026-10-17; new feature work goes to the
+GUI. Bug fixes and tests still belong here.
+
+\subsection{Weekly view (GUI)}\label{weekly-view-gui}
+
+The weekly view is built behind one option because the window needs the Vulkan
+SDK, the Slang compiler and the Wayland/xkb development packages:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cmake} \AttributeTok{{-}B}\NormalTok{ build }\AttributeTok{{-}G}\NormalTok{ Ninja }\AttributeTok{{-}DCMAKE\_BUILD\_TYPE}\OperatorTok{=}\NormalTok{Debug }\AttributeTok{{-}DKLEND\_BUILD\_GUI}\OperatorTok{=}\NormalTok{ON}
+\ExtensionTok{ninja} \AttributeTok{{-}C}\NormalTok{ build}
+\ExtensionTok{./build/gui/klend\_ario\_gui} \AttributeTok{{-}{-}help}
+\ExtensionTok{./build/gui/klend\_ario\_gui}                    \CommentTok{\# the state database, writable}
+\ExtensionTok{./build/gui/klend\_ario\_gui} \AttributeTok{{-}{-}read{-}only}        \CommentTok{\# viewer only; the file must exist}
+\ExtensionTok{./build/gui/klend\_ario\_gui} \AttributeTok{{-}{-}db}\NormalTok{ /tmp/demo.db  }\CommentTok{\# or a throwaway one}
+\ExtensionTok{./build/gui/klend\_ario\_gui} \AttributeTok{{-}{-}screenshot{-}dir}\NormalTok{ /tmp/shots}
+\end{Highlighting}
+\end{Shaded}
+
+Keys: \texttt{Left}/\texttt{Right} week, \texttt{T} today, \texttt{H} toggle hidden blocks, \texttt{N} new,
+\texttt{Enter} edit the selected event, \texttt{Esc} cancel/close (twice from the week to
+quit), \texttt{F12} screenshot. The header\textquotesingle s \texttt{\textless{}\ today\ \textgreater{}} buttons do the same with the
+mouse. Click an event once to select it, again (or \texttt{Enter}) to open the form;
+the form has title, local start/end, type, importance, urgency, alarm offset,
+hidden and notes. The resolved UTC instant is shown under each time field, so
+the stored value stays visible. Delete asks for a second confirmation.
+
+The GUI writes through \texttt{Db::updateEvent}\textquotesingle s revision compare-and-swap: a save
+made against a row another process changed is refused, not silently applied.
+It still notices CLI/MCP writes within a second through \texttt{Db::dataVersion()}.
+
+\texttt{F12} writes a PNG of the current window --- editor included --- to the app\textquotesingle s data
+directory (\texttt{\textasciitilde{}/.local/share/klend\_ario} by default) or to \texttt{-\/-screenshot-dir}
+(which must already exist). It works in Release, not only in the Debug capture
+tool.
+
+Shaders and \texttt{fonts/ui/} are copied beside the binary; \texttt{FileAssetReader} looks
+there. Headless fixture screenshots (no window, no compositor) still come from
+the separate capture tool; \texttt{F12} is the live-window path:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\BuiltInTok{cd}\NormalTok{ build/gui}
+\ExtensionTok{./klend\_ario\_capture} \AttributeTok{{-}{-}out}\NormalTok{ /tmp/shots          }\CommentTok{\# 1920x1080 PNGs}
+\ExtensionTok{./klend\_ario\_capture} \AttributeTok{{-}{-}frame}\NormalTok{ 1280x720          }\CommentTok{\# full{-}bleed layout}
+\end{Highlighting}
+\end{Shaded}
+
+See \href{gui/README.md}{\texttt{gui/README.md}} for the three layers and the rules behind
+them.
+
+\subsection{AI client (OpenCode)}\label{ai-client-opencode}
+
+The MCP server is the AI-facing surface. This repository\textquotesingle s
+\href{opencode.jsonc}{\texttt{opencode.jsonc}} already registers it as a local command with
+all permission tiers enabled; the same block in a user config is:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{\{}
+\NormalTok{  "mcp": \{}
+\NormalTok{    "klend\_ario": \{}
+\NormalTok{      "type": "local",}
+\NormalTok{      "command": ["./build/mcp/klend\_ario\_mcp\_server"],}
+\NormalTok{      "enabled": true}
+\NormalTok{    \}}
+\NormalTok{  \}}
+\NormalTok{\}}
+\end{Highlighting}
+\end{Shaded}
+
+Add \texttt{"-\/-permissions",\ "read"} (or \texttt{"read,write"}) to keep an agent away from
+destructive edits. \texttt{initialize} carries the calendar instructions the model
+reads, and \texttt{list\_events} accepts the same relative time grammar as the CLI.
+See \href{mcp/README.md}{\texttt{mcp/README.md}} for the tool contract.
+
+\subsection{Demo}\label{demo}
+
+The permanent end-to-end showcase drives the built binaries against a throwaway
+database and narrates every public surface:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python3}\NormalTok{ demo/klend\_ario\_demo.py}
+\ExtensionTok{python3}\NormalTok{ demo/klend\_ario\_demo.py }\AttributeTok{{-}{-}pause}   \CommentTok{\# step through it}
+\end{Highlighting}
+\end{Shaded}
+
+It never touches the real state database; \texttt{-\/-keep} preserves the temporary
+directory for inspection. See \href{demo/README.md}{\texttt{demo/README.md}}.
+
+\subsection{Layout}\label{layout}
+
+\begin{verbatim}
+core/    all logic — portable, no OS headers, no frontend
+cli/     the MVP frontend; links core
+mcp/     the local MCP server (JSON-RPC over stdio); links core
+alarm/   the alarm engine (libnotify, or a log); links core
+gui/     the weekly view + editor — vk_canvas + app_shell; F12 screenshot
+android/ later (Phase 7)
+libs/    firstparty (archive_engine, pe-holiday-calc) + vendored thirdparty (sqlite3mc)
+scripts/ the zipapp build tool
+demo/    the end-to-end CLI/MCP/alarm showcase (a consumer; see demo/README.md)
+\end{verbatim}
+
+Commits and pushes go through \href{essentialAgent/AGENTS.md}{\texttt{./git\_wrapper}} --- never
+plain \texttt{git\ commit}/\texttt{git\ push}.
+
+\end{document}

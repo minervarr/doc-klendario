@@ -1,0 +1,878 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\ifLuaTeX
+  \usepackage{luacolor}
+  \usepackage[soul]{lua-ul}
+\else
+  \usepackage{soul}
+\fi
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{ROADMAP --- what is left to finish}\label{roadmap--what-is-left-to-finish}
+
+\textbf{Status:} 2026-11-04 · handoff after the edit-path measurement
+\textbf{Next action:} Milestone 2 (§5) --- PipeWire sound, then daemon
+single-instance/autostart. Milestone 1 is closed.
+\textbf{Baseline:} 37/37 CTest suites pass; \texttt{demo/klend\_ario\_demo.py} exits \texttt{0};
+the weekly view builds in Debug and Release; headless capture writes 6/6
+scenarios at 1920×1080 and 1280×720; the edit path is measured (Release save
+281 µs, load 132 µs, scene 28 µs --- §2.2 of \texttt{GUI\_PERFORMANCE.md}).
+\textbf{Relationship to \texttt{PLAN.md}:} this file is the forward-looking finish line.
+\href{essentialAgent/PLAN.md}{\texttt{essentialAgent/PLAN.md}} remains the detailed phase
+tracker and status log. Close a milestone in both files in the same change.
+
+\textbf{Verification rule (2026-11-04): never launch the GUI or take pointer/keyboard
+focus for a check.} Use \texttt{ctest} and the headless \texttt{klend\_ario\_capture}; a live
+window is only for a change that cannot be verified headlessly, and only after
+the user agrees. Moving focus interrupts real work and is not a harmless test
+step. The live \texttt{F12} path was already verified in Debug and Release at
+\texttt{b947d08}; do not re-run it for unrelated changes.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{1. What "done" means}\label{1-what-done-means}
+
+\subsubsection{Desktop 1.0 --- the release that can replace the CLI-only workflow}\label{desktop-10--the-release-that-can-replace-the-cli-only-workflow}
+
+A Linux user can install the app, create an encrypted calendar on first run, and
+live in the weekly view:
+
+\begin{itemize}
+\tightlist
+\item
+  create / edit / delete every CLI-parity field from the GUI, safely alongside
+  the CLI and MCP writers;
+\item
+  alarms fire on time with a notification \textbf{and sound}, from a daemon that
+  starts at login, with no duplicate triggers;
+\item
+  the app captures its own window with \texttt{F12} in Debug and Release;
+\item
+  local time is shown with UTC still visible; DST days are 23/25 hours;
+\item
+  the install is user-local (no root), appears in the desktop menu, and ships
+  the daemon unit, completion, fonts, shaders and icon;
+\item
+  \texttt{ctest}, the demo, the install smoke test and the headless captures are green;
+\item
+  the docs match the code, and \texttt{opencode.jsonc} is present and verified.
+\end{itemize}
+
+\subsubsection{\texorpdfstring{Captured scope after 1.0 (from \texttt{REQUIREMENTS.md})}{Captured scope after 1.0 (from REQUIREMENTS.md)}}\label{captured-scope-after-10-from-requirementsmd}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{1.1 Sleep} --- the 10-hour dynamic sleep window, auto-generated,
+  hideable/showable, alarms included.
+\item
+  \textbf{1.2 Notes} --- notes reference \texttt{events.id}; never copy event data; survive
+  export/import.
+\item
+  \textbf{1.3 Time and extras} --- NTP as a runtime concern; overlay and print;
+  storage benchmark only if the measured target demands it.
+\end{itemize}
+
+\subsubsection{Deferred / research}\label{deferred--research}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{2.0 Android} --- Phase 7, reopened only after desktop 1.x.
+\item
+  \textbf{G-SHOCK} --- a research spike first; no BLE dependency before a go/no-go.
+\item
+  \textbf{Windows} --- not a target. \texttt{core/} stays portable, but the GUI is
+  Linux/Wayland-first and there is no Windows release promise.
+\end{itemize}
+
+The CLI is \textbf{frozen} (2026-10-17) and the MCP surface is \textbf{five tools}. Any
+milestone that wants a new CLI verb or a sixth MCP tool must record that
+decision first; otherwise the feature lives in the GUI or in existing fields.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{2. Where the project is}\label{2-where-the-project-is}
+
+\subsubsection{Done}\label{done}
+
+\begin{itemize}
+\tightlist
+\item
+  Phases 0--3: scaffold, core/storage, CLI MVP, encryption + Syncthing policy.
+\item
+  CLI hardening stages 1--6: output, edits, relative time, queries,
+  conflicts/free/alarms, stats/doctor, export/import, read-only modes.
+\item
+  Phase 5: MCP server, five tools, permission tiers, structured content.
+\item
+  Phase 6: alarm core + daemon, libnotify, log fallback (sound still open).
+\item
+  Phase 4a: weekly view, pure scene/layout, DST-aware local days, RasterFont,
+  demand-driven repaint, headless capture.
+\item
+  4b (2026-11-04): modal editor, text input, writable DB with revision CAS,
+  local-time inverse with DST flags, \texttt{event:\textless{}id\textgreater{}} scene hit targets and
+  selection. Create/edit/delete verified in a live Debug and Release window at
+  \texttt{b947d08}; from now on, use headless capture instead.
+\item
+  R8 editor time display (2026-11-04): each local start/end field shows the
+  resolved \texttt{UTC\ YYYY-MM-DD\ HH:MMZ} instant underneath. The hint shares
+  \texttt{resolveEditorField} with Save, including the unchanged fall-back rule; a
+  malformed field shows \texttt{UTC\ -\/-}. Pinned by \texttt{editor\_test}/\texttt{editor\_scene\_test}.
+\item
+  Edit path measured (2026-11-04): \texttt{gui/tools/edit\_bench.cc} times the shipping
+  units over a 216 KiB DB --- Release save 281 µs (new) / 258 µs (CAS), reload
+  132 µs, scene 28 µs; the atlas is not re-baked on save (0 cells) and a new
+  codepoint costs 12 cells + one frame. Encrypted open is \textasciitilde31 ms, the KDF floor
+  for the Milestone 3 unlock. Numbers and limits in \texttt{GUI\_PERFORMANCE.md} §2.2.
+\item
+  \texttt{F12} captures the live window natively in Debug and Release, including the
+  modal; the headless fixture tool is unchanged.
+\item
+  \texttt{opencode.jsonc} restored; the repo skill and MCP server load from the
+  checkout.
+\item
+  37 suites, including the seven \texttt{pe-holiday-calc} child suites.
+\item
+  Demo: 21 CLI verbs, five MCP tools, one alarm trigger, encrypted DB checks.
+\end{itemize}
+
+\subsubsection{Not done}\label{not-done}
+
+\begin{itemize}
+\tightlist
+\item
+  4c overlay/print.
+\item
+  4b refinements: a new event starts at "now", not the clicked slot; \texttt{Esc}
+  discards a dirty form without warning; notes is single-line; the next-alarm
+  display is optional. None blocks Milestone 2.
+\item
+  PipeWire sound (the named Phase 6 gap); daemon autostart/single-instance.
+\item
+  Key UX: no passphrase prompt; no first-run encrypted setup; encryption is
+  opt-in via file/env despite the recorded "encrypted by default" decision.
+\item
+  Packaging/install: no \texttt{install()} rules, \texttt{.desktop}, icon, systemd unit,
+  release artifact.
+\item
+  Time zones: the editor shows the resolved UTC instant under each local
+  start/end field, but the GUI has no launch-time \texttt{-\/-timezone} yet and uses the
+  system zone. The CLI is UTC-only. That part of R8/D5 is still open.
+\item
+  NTP (R9), notes (R3), sleep (R5), G-SHOCK (R4), Android (Phase 7).
+\item
+  Storage benchmark (R7).
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{3. Milestone 0 --- close the loop (done 2026-11-04)}\label{3-milestone-0--close-the-loop-done-2026-11-04}
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  Restore \texttt{opencode.jsonc}; verify the MCP server and the \texttt{klend-ario}
+  skill load from the checkout.
+\item[$\boxtimes$]
+  Fix the stale statements: suite count, GUI layout line, MEMORY ordering,
+  CLI status.
+\item[$\boxtimes$]
+  Add this roadmap and link it from the README/manual.
+\item[$\boxtimes$]
+  Record decisions D1--D5 in \texttt{essentialAgent/MEMORY.md}.
+\item[$\square$]
+  Verify the full OpenCode round-trip (create → list → update → delete)
+  through the restored MCP registration.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{4. Milestone 1 --- Phase 4b: edit in the weekly view (done 2026-11-04)}\label{4-milestone-1--phase-4b-edit-in-the-weekly-view-done-2026-11-04}
+
+The editor, write path, revision CAS, \texttt{F12} screenshot, UTC time display and the
+edit-path measurement are shipped. The three remaining items in §4.2/§4.3/§4.5
+are optional refinements, recorded as non-blocking; the milestone\textquotesingle s gate is met.
+
+\subsubsection{4.1 Core safety --- done}\label{41-core-safety--done}
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  \textbf{Optimistic concurrency.} \texttt{events.revision} is the compare-and-swap
+  token; \texttt{Db::updateEvent} refuses a stale save instead of overwriting an
+  MCP/CLI edit. \texttt{schema\_test} covers the stale save, the blind write, and a
+  real v1 file migrating to v2.
+\item[$\boxtimes$]
+  \textbf{Atomic write.} The row update and \texttt{meta.modified\_utc} commit together.
+\item[$\boxtimes$]
+  \textbf{Local time → UTC.} \texttt{localTimeToUtc} returns the instant plus
+  \texttt{ambiguous}/\texttt{nonexistent}; \texttt{local\_time\_test} pins Lima, Berlin
+  spring/fall and UTC.
+\end{itemize}
+
+\subsubsection{4.2 Editable scene --- done}\label{42-editable-scene--done}
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  \textbf{Event hit targets.} The scene emits \texttt{event:\textless{}id\textgreater{}} targets and paints
+  the selected box; \texttt{scene\_test} asserts the geometry, the Alarm-row skip
+  and the selection stroke.
+\item[$\boxtimes$]
+  \textbf{Editor chrome.} Modal panel draw ops, field boxes, focus ring, toggle,
+  buttons and status line; \texttt{editor\_scene\_test} asserts the ids and focus.
+\item[$\boxtimes$]
+  \textbf{Selection navigation.} Click selects; second click/Enter edits; \texttt{N}
+  creates; \texttt{Delete} asks twice. Week navigation is disabled while the
+  modal is open.
+\item[$\square$]
+  \textbf{Optional: create at the clicked slot.} \texttt{N} starts at the current
+  instant, not the empty slot under the pointer. Later refinement, not a
+  blocker and not part of the 1.0 gate.
+\end{itemize}
+
+\subsubsection{4.3 Editor UI}\label{43-editor-ui}
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  \textbf{Pure form state.} \texttt{gui/src/editor} turns an Event into local-time
+  fields and back, validates every field, and refuses/flags DST wall
+  clocks. \texttt{editor\_test} pins the round-trip and the invalid cases.
+\item[$\boxtimes$]
+  Fields: title, start/end, type, importance, urgency, alarm offset,
+  hidden, notes (single-line in v1). Reuses \texttt{TextFieldState} and the host
+  clipboard; no second text engine.
+\item[$\boxtimes$]
+  Defaults: new event starts now, one hour; title focused; \texttt{Esc} cancels.
+\item[$\square$]
+  \textbf{Optional: dirty-state warning.} \texttt{Esc} currently discards a modified
+  form without asking. Add only if the form grows enough to make that loss
+  likely; not a 1.0 blocker.
+\item[$\boxtimes$]
+  Time input: the form shows the local wall clock \textbf{and} the resolved UTC
+  instant under each field, from the same resolver Save uses. A nonexistent
+  DST time is refused; an ambiguous one requires a second Save and names the
+  earlier occurrence.
+\item[$\boxtimes$]
+  Error surface: stale edit, constraint failure, wrong key at open,
+  read-only deployment.
+\item[$\boxtimes$]
+  \textbf{Not in 4b:} drag-to-move/resize, recurrence, multi-select, multiline
+  notes. Recorded as later work.
+\end{itemize}
+
+\subsubsection{4.4 Write path and refresh}\label{44-write-path-and-refresh}
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  Open writable (\texttt{Db::open} / \texttt{openEncrypted}) by default; \texttt{-\/-read-only}
+  keeps \texttt{openReadOnly}/\texttt{openEncryptedReadOnly} and the must-exist rule.
+\item[$\boxtimes$]
+  Save → reload the week → arm one frame. The editor closes on success.
+\item[$\boxtimes$]
+  External change while the editor is open: \texttt{dataVersion} reload shows a
+  warning; the save carries the original revision and is refused if stale.
+\item[$\boxtimes$]
+  \textbf{Measure the edit path} --- done 2026-11-04 with
+  \texttt{gui/tools/edit\_bench.cc} (not a CTest suite: wall-clock thresholds are
+  flaky). Release, 216 KiB DB, 120-row week, \texttt{-\/-iterations\ 500}: insert +
+  reload \textbf{281 µs}, CAS update + reload \textbf{258 µs}, reload alone 132 µs,
+  scene 28 µs, text re-collect 15 µs, atlas \texttt{ensureGlyphs} same set 5 µs
+  (0 cells). A save re-bakes nothing; a new codepoint adds 12 cells (one per
+  size) and one extra frame. Enter → redrawn week is \textbf{1 frame} (2 with a
+  new glyph). Encrypted open is \textasciitilde31 ms --- the KDF, recorded for Milestone 3.
+  The compositor gap is logged once per save by the window
+  (\texttt{edit:\ save\ …\ ms,\ redrawn\ week\ …\ ms}); one live save confirms it.
+  Recorded in \texttt{GUI\_PERFORMANCE.md} §2.2.
+\item[$\boxtimes$]
+  \textbf{In-app screenshot} --- \texttt{F12} renders with present disabled, reads the
+  frame back, writes PNG to \texttt{-\/-screenshot-dir}/the app\textquotesingle s data directory,
+  then re-enables present. Works in Debug and Release, modal included.
+\end{itemize}
+
+\subsubsection{4.5 Alarms in the window}\label{45-alarms-in-the-window}
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  The daemon is the only alarm owner (recorded D2). The GUI does not fire
+  its own.
+\item[$\boxtimes$]
+  The selected event\textquotesingle s alarm offset is an editable field.
+\item[$\square$]
+  \textbf{Optional: display the next upcoming alarm} in the window. The daemon
+  remains the delivery path.
+\end{itemize}
+
+\textbf{Done when:} create/edit/delete survive restart; the CLI and MCP see the
+changes; a stale save is rejected; \texttt{ctest} and the demo stay green; captures are
+updated; the edit path is measured. \textbf{All met on 2026-11-04}; the three
+optional refinements in §4.2/§4.3/§4.5 stay open by choice.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{5. Milestone 2 --- finish the alarm stack (M)}\label{5-milestone-2--finish-the-alarm-stack-m}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{PipeWire sound.} Decide link vs spawn (\texttt{pw-play}/\texttt{paplay}), make it
+  optional at build time, and keep the log fallback. Record the dependency
+  decision in \texttt{MEMORY.md} §9.
+\item[$\square$]
+  Add a sound asset (or synthesize a tone), volume, and a \texttt{-\/-sound} /
+  \texttt{-\/-notify} matrix. One trigger = one notification + one sound.
+\item[$\square$]
+  \textbf{Single owner / single instance.} A lock or socket so a GUI, a manual
+  \texttt{-\/-once} run and the daemon cannot double-fire.
+\item[$\square$]
+  \textbf{Autostart.} Ship a systemd user unit (\texttt{Restart=on-failure}) and, if
+  needed, an XDG autostart fallback. Document the key source.
+\item[$\square$]
+  Notification content: title, start time, T-offset/T=0; optional action to
+  open the event in the GUI (decide).
+\item[$\square$]
+  Tests: notifier seam; engine dedupe; install smoke; a manual audio check
+  on a real session (headless CI cannot prove sound).
+\end{itemize}
+
+\textbf{Done when:} a due event produces exactly one notification and one sound on a
+clean login; the daemon restarts after a crash; disabling the GUI does not
+disable alarms.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{6. Milestone 3 --- key and encryption UX (S/M)}\label{6-milestone-3--key-and-encryption-ux-sm}
+
+The product says "one encrypted SQLite file", but today a user gets plaintext
+unless they know \texttt{-\/-key-file} or \texttt{\$KLEND\_ARIO\_KEY}.
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  Decide D3: encrypted by default for new calendars; explicit opt-out;
+  existing plaintext files stay readable.
+\item[$\square$]
+  \textbf{CLI:} TTY prompt with echo off when an encrypted DB is opened without a
+  key; keep \texttt{-\/-key-file}/env for scripts. Never accept the passphrase on
+  argv.
+\item[$\square$]
+  \textbf{GUI:} a first-run / unlock dialog before the window opens; or a keyring
+  integration if D3 chooses one (that is a new dependency decision).
+\item[$\square$]
+  \textbf{Daemon:} a 0600 key file or systemd credential; no prompt at boot.
+\item[$\square$]
+  \textbf{MCP:} env/file only; the host has no TTY. Keep the current hint.
+\item[$\square$]
+  Precedence: explicit flag \textgreater{} env \textgreater{} prompt \textgreater{} error. Test the resolver.
+\item[$\square$]
+  First-run flow: create → confirm → open; wrong key gives the existing
+  actionable error, never a silent empty calendar.
+\item[$\square$]
+  Tests: resolver precedence; encrypted create/open through each frontend;
+  wrong/empty key paths. Prompt behavior is a manual check.
+\end{itemize}
+
+\textbf{Done when:} a new user can create an encrypted calendar from the GUI or CLI
+without editing environment variables, and every frontend can open it.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{7. Milestone 4 --- install and operate (M)}\label{7-milestone-4--install-and-operate-m}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  CMake \texttt{install()} rules: \texttt{klend\_ario\_cli}, \texttt{klend\_ario\_gui},
+  \texttt{klend\_ario\_mcp\_server}, \texttt{klend\_ario\_alarmd}; fonts, shaders, icon,
+  \texttt{.desktop}, completion, man page, systemd user unit.
+\item[$\square$]
+  \texttt{scripts/build.sh} gains \texttt{install}/\texttt{package} (prefix, \texttt{DESTDIR}, version
+  from \texttt{manifest.json}); produce a user-local tarball with a checksum.
+\item[$\boxtimes$]
+  Decide D4: user-local \texttt{\textasciitilde{}/.local} prefix, no root; systemd user unit plus
+  XDG autostart fallback; tarball. AppImage/Flatpak out of scope unless
+  asked.
+\item[$\square$]
+  Uninstall instructions; do not delete the user\textquotesingle s \texttt{state} database.
+\item[$\square$]
+  Distribution decision: if binaries leave this machine, add a \texttt{LICENSE} and
+  a short user guide (install, keys, sync, alarm autostart).
+\item[$\square$]
+  Smoke test: install to a temp prefix; \texttt{-\/-version}; \texttt{desktop-file-validate};
+  \texttt{systemd-analyze\ verify}; capture a week; \texttt{alarmd\ -\/-once}.
+\item[$\square$]
+  Version bump and release notes.
+\end{itemize}
+
+\textbf{Done when:} a clean Linux user can install without root, launch from the app
+menu, and have alarms start at login.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{8. Milestone 5 --- time, data safety, performance (M)}\label{8-milestone-5--time-data-safety-performance-m}
+
+\subsubsection{8.1 Time display (R8)}\label{81-time-display-r8}
+
+\begin{itemize}
+\tightlist
+\item[$\boxtimes$]
+  Decide D5: system local zone by default; a launch-time \texttt{-\/-timezone}
+  (applied before threads start) for another zone; the GUI shows UTC
+  alongside. The CLI stays UTC-only.
+\item[$\boxtimes$]
+  GUI shows \textbf{local time and UTC}. The editor draws \texttt{UTC\ YYYY-MM-DD\ HH:MMZ}
+  under each local start/end field; a malformed field shows \texttt{UTC\ -\/-}, never
+  a stale value.
+\item[$\square$]
+  \texttt{-\/-timezone} is applied before threads start; \texttt{local\_time} keeps the
+  23/25-hour day contract.
+\item[$\boxtimes$]
+  Tests: Lima, Berlin spring/fall, ambiguous/nonexistent local times. The
+  inverse is pinned by \texttt{local\_time\_test}; \texttt{editor\_test} pins the UTC hint,
+  including the unchanged fall-back field keeping its opened instant.
+\end{itemize}
+
+\subsubsection{8.2 Sync and data safety}\label{82-sync-and-data-safety}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  Document the SQLite journal mode and the Syncthing copy behavior; verify a
+  copy made during a write is either consistent or detected.
+\item[$\square$]
+  Use \texttt{meta.modified\_utc} at open: warn when the file is older/newer than the
+  marker (the "timestamp check at open" from \texttt{merged.md} §8).
+\item[$\square$]
+  Manual two-device Syncthing test: edit on A, edit on B, confirm the
+  conflict copy is surfaced by \texttt{doctor} and never auto-merged.
+\item[$\square$]
+  Backup/restore drill: export → import into a fresh encrypted DB; after
+  notes land, include notes in the backup contract.
+\end{itemize}
+
+\subsubsection{8.3 Performance gate (R6/R7)}\label{83-performance-gate-r6r7}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  Define measurable SLOs for the real operations: open, weekly range query,
+  insert/update, save from the GUI, frame time, RSS at 10k events.
+\item[$\square$]
+  Build a repeatable benchmark harness; record SQLite (plaintext and
+  encrypted) numbers.
+\item[$\square$]
+  JSON is a \textbf{candidate only}: prototype and compare on the same operations
+  (open, range, write, file size, memory, conflict copy). No storage rewrite
+  without a measured win; record the decision in \texttt{MEMORY.md}.
+\end{itemize}
+
+\textbf{Done when:} UTC is visible, the DST tests pass, a conflict is surfaced rather
+than merged, and the performance numbers are written down.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{9. Desktop 1.0 release gate}\label{9-desktop-10-release-gate}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \texttt{ctest} 100\% (including the holiday child suites).
+\item[$\square$]
+  Demo exits 0 on Debug and Release; \texttt{-\/-pause}, \texttt{-\/-keep}, \texttt{-\/-release}.
+\item[$\square$]
+  Install smoke test on a clean prefix; desktop entry, icon, systemd unit.
+\item[$\square$]
+  Headless captures reviewed at 1920×1080 and 1280×720.
+\item[$\square$]
+  Encrypted first-run and unlock tested on each frontend.
+\item[$\square$]
+  Alarm notification + sound + autostart tested on a real login.
+\item[$\square$]
+  Docs: README, GUI keys/editor, install, keys, sync, alarms.
+\item[$\square$]
+  \texttt{PLAN.md}, \texttt{MEMORY.md}, \texttt{TESTING.md}, \texttt{REQUIREMENTS.md} updated; version
+  bumped; no stale "next" claims.
+\item[$\square$]
+  Tag/release through \texttt{./git\_wrapper}, submodules first.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{10. Release 1.1 --- sleep scheduler (M/L)}\label{10-release-11--sleep-scheduler-ml}
+
+Source: R5. This is the user\textquotesingle s daily requirement, and it feeds G-SHOCK, so it
+comes before notes in this roadmap.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  Decide D6: settings surface (GUI panel vs a CLI/MCP exception), scheduler
+  owner (daemon vs GUI), and override semantics.
+\item[$\square$]
+  \texttt{meta} keys: enabled, duration (default 36,000 s = 10 h), bedtime anchor,
+  auto-hide policy, last-generated marker.
+\item[$\square$]
+  Pure scheduler: \texttt{ensureSleepWindow(now,\ prefs,\ existing)} creates or
+  updates the \texttt{sleep} row and the \texttt{wake} trigger idempotently; handles local
+  DST and midnight; never duplicates rows; never overwrites a user-pinned
+  override without asking.
+\item[$\square$]
+  Runner: on startup, at local midnight, and after a settings change; one
+  owner; no duplicate generation when both GUI and daemon run.
+\item[$\square$]
+  Hide/show: define whether "automatic" means hide during the day, show near
+  bedtime, or follow a user setting; test the chosen rule.
+\item[$\square$]
+  Alarms: bed and wake triggers through the existing alarm core.
+\item[$\square$]
+  Query/export: sleep and wake rows stay normal rows; stats/conflicts keep
+  their current semantics.
+\item[$\square$]
+  Tests: idempotency, override, DST, midnight, duplicate-owner, alarm times.
+\end{itemize}
+
+\textbf{Done when:} with the feature enabled, a 10-hour sleep block appears and
+updates itself, the user can override it, hiding it still fires the alarm, and
+no duplicates accumulate.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{11. Release 1.2 --- notes companion (L)}\label{11-release-12--notes-companion-l}
+
+Source: R3; open question 5 in \texttt{REQUIREMENTS.md}.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  Decide D7: one note per event vs many; plain text vs Markdown; surface
+  (GUI panel, CLI verb, MCP); export shape; whether \texttt{events.notes} remains
+  the short field and the companion is separate.
+\item[$\square$]
+  Migration v3: \texttt{notes} table with \texttt{event\_id} foreign key, body,
+  created/updated; define \texttt{ON\ DELETE\ CASCADE} vs orphan policy. Additive,
+  versioned, refused in the wrong direction as usual.
+\item[$\square$]
+  Core CRUD + query by event; notes never copy title/time text.
+\item[$\square$]
+  UI: a side panel or editor tied to the selected event; create/edit/delete;
+  no free-floating notes.
+\item[$\square$]
+  Export/import: notes must survive a backup. Extend the interchange format
+  with a versioned notes section (CSV/JSONL) or a second file; document the
+  contract. ICS has no notes reference.
+\item[$\square$]
+  MCP: prefer extending \texttt{get\_event}/\texttt{update\_event} with notes (keeps five
+  tools) over adding a sixth tool; record the decision.
+\item[$\square$]
+  CLI: keep frozen unless the settings/notes surface cannot live in the GUI;
+  if reopened, update completion, demo and \texttt{TESTING.md} together.
+\item[$\square$]
+  Tests: migration, FK/cascade, round-trip, UI controller, MCP payload.
+\end{itemize}
+
+\textbf{Done when:} a note points at an event by id, survives an event rename, has a
+defined delete policy, and survives export → import.
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{12. Release 1.3 --- NTP and extras}\label{12-release-13--ntp-and-extras}
+
+\subsubsection{12.1 NTP (R9)}\label{121-ntp-r9}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  Decide D8: rely on the OS time daemon and report sync status, or add an
+  in-app SNTP check. Do \textbf{not} silently set the system clock; display a
+  drift warning and let the user act.
+\item[$\square$]
+  Runtime-only; no network in \texttt{core/} or tests. A fake time source for
+  tests; fail-soft when offline.
+\item[$\square$]
+  Decide whether alarms use the corrected time or warn on skew.
+\end{itemize}
+
+\subsubsection{12.2 Overlay and print (Phase 4c)}\label{122-overlay-and-print-phase-4c}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  Decide D9. The overlay needs an always-on-top surface; Wayland generally
+  means layer-shell, which \texttt{app\_shell} does not expose today. That is a
+  child-library change first, then a pin advance here.
+\item[$\square$]
+  Print: reuse the pure scene → SVG (text, no new dependency) → PDF/print.
+  Paper sizes and margins; do not duplicate the scene logic.
+\item[$\square$]
+  If overlay is not feasible on the target compositor, record that and drop
+  it rather than faking it.
+\end{itemize}
+
+\subsubsection{12.3 Small close-outs}\label{123-small-close-outs}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  Left panel: \texttt{merged.md} §5.3 says "navigation only for v1"; the header
+  buttons already navigate. Record that deviation or build the panel.
+\item[$\square$]
+  MCP protocol \texttt{2026-07-28}: adopt when the host does; not a blocker.
+\item[$\square$]
+  Output schemas for MCP remain deferred (already recorded).
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{13. Release 2.0 --- Android (XL, gated)}\label{13-release-20--android-xl-gated}
+
+Reopen Phase 7 only after desktop 1.x is complete and explicitly requested.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  Resolve the storage/sync conflict: the DB must live in app-private \texttt{state}
+  for speed, but Syncthing needs access. Decide SAF/copy/companion strategy
+  \textbf{before} writing the platform layer.
+\item[$\square$]
+  NDK build of \texttt{core}, \texttt{sqlite3mc}, \texttt{pe-holiday-calc}; JNI platform layer
+  pushes the private directory into \texttt{arc::fs}; request the storage permission.
+\item[$\square$]
+  Gradle project + \texttt{app\_shell} Android host; native notifications and audio;
+  IME already exists in the framework.
+\item[$\square$]
+  UI decision: native Android weekly view vs reusing vk\_canvas; do not
+  promise parity before the decision.
+\item[$\square$]
+  MCP transport: local vs remote (open item 6 in \texttt{merged.md} §11).
+\item[$\square$]
+  Sync path with Syncthing on Android.
+\item[$\square$]
+  Tests: build + device smoke; alarms with the screen off; DB open/close;
+  rotation/lifecycle.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{14. Research --- G-SHOCK (spike, then optional)}\label{14-research--g-shock-spike-then-optional}
+
+Source: R4; open question 6.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  Identify the exact watch model, BLE GATT services, pairing/bonding, and
+  whether alarms can be written at all. Battery and background limits.
+\item[$\square$]
+  Write a go/no-go memo in \texttt{REQUIREMENTS.md}/\texttt{MEMORY.md}.
+\item[$\square$]
+  Only after a "go": sync the sleep/wake alarms (so this depends on 1.1),
+  with a fake transport for tests and no BLE dependency before the memo.
+\item[$\square$]
+  If "no-go": record it and stop; do not leave a half-integration.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{15. Decisions}\label{15-decisions}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}llll@{}}
+\toprule\noalign{}
+\# & Decision & State & Record \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+D1 & 4b edit surface: modal; text fields; optimistic save; no drag/resize & \textbf{decided 2026-11-04} & \texttt{MEMORY.md} §4 \\
+D2 & Alarm owner: daemon-only; GUI may display, not deliver & \textbf{decided 2026-11-04} & \texttt{MEMORY.md} §4/§9 \\
+D3 & Encryption by default; explicit opt-out; flag \textgreater{} env \textgreater{} prompt \textgreater{} error & \textbf{decided 2026-11-04}, implementation pending & \texttt{MEMORY.md} §7 \\
+D4 & User-local install; tarball; systemd unit + XDG fallback & \textbf{decided 2026-11-04}, implementation pending & \texttt{MEMORY.md} §4 \\
+D5 & System local + UTC display; launch-time \texttt{-\/-timezone}; CLI UTC-only & \textbf{decided 2026-11-04}; editor UTC display implemented, \texttt{-\/-timezone} pending & \texttt{MEMORY.md} §4 \\
+D6 & Sleep settings surface, scheduler owner, auto-hide rule, override & open --- 1.1 & \texttt{REQUIREMENTS.md} R5 \\
+D7 & Notes cardinality, surface, export shape, MCP/CLI exception & open --- 1.2 & \texttt{REQUIREMENTS.md} Q5 \\
+D8 & NTP: OS status vs in-app SNTP; warn vs set clock & open --- 1.3 & \texttt{REQUIREMENTS.md} R9 \\
+D9 & Overlay feasibility (layer-shell) and print format & open --- 1.3 & \texttt{merged.md} §5.4--5.5 \\
+D10 & Android UI stack, MCP transport, Syncthing access to \texttt{state} & open --- 2.0 & \texttt{REQUIREMENTS.md} R2 \\
+D11 & G-SHOCK model/protocol; go/no-go & open --- research & \texttt{REQUIREMENTS.md} R4 \\
+D12 & Benchmark SLOs and the JSON gate & open --- gate & \texttt{MEMORY.md} R6/R7 \\
+\end{longtable}
+}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{16. Continuous rules}\label{16-continuous-rules}
+
+\begin{itemize}
+\tightlist
+\item
+  Every change: Debug build with no new warnings; \texttt{ctest}; a test that fails
+  without the change; docs updated in the same change; \texttt{./git\_wrapper} for the
+  commit; submodules pushed before the parent pin.
+\item
+  Every GUI change: a headless capture review; measure any repaint-path change
+  before/after (\texttt{GUI\_PERFORMANCE.md}). \textbf{Do not launch the GUI or move focus for
+  a check.} The live window is a last resort and needs the user\textquotesingle s agreement;
+  the headless fixture captures are the default review surface.
+\item
+  Every surface change: the demo still exits \texttt{0}; the MCP smoke test still
+  passes; completion and \texttt{TESTING.md} stay in sync.
+\item
+  Every release: install smoke, encrypted first-run, alarm sound/autostart, and
+  a clean \texttt{state} DB are checked by hand.
+\item
+  Keep \texttt{core/} portable: no OS headers, no frontend knowledge, no network, no
+  timezone reads.
+\end{itemize}
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\subsection{17. Start here (new session)}\label{17-start-here-new-session}
+
+Last commits: \texttt{8731a06} editor UTC hint · \texttt{b947d08} 4b editor + \texttt{F12} · plus
+the edit-path measurement (\texttt{gui/tools/edit\_bench.cc}, \texttt{GUI\_PERFORMANCE.md}
+§2.2). Everything in the baseline is green; no known runtime regression.
+
+Verification, headless only:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{ninja} \AttributeTok{{-}C}\NormalTok{ build}
+\ExtensionTok{ctest} \AttributeTok{{-}{-}test{-}dir}\NormalTok{ build }\AttributeTok{{-}{-}output{-}on{-}failure}
+\BuiltInTok{cd}\NormalTok{ build/gui }\KeywordTok{\&\&} \ExtensionTok{./klend\_ario\_capture} \AttributeTok{{-}{-}out}\NormalTok{ /tmp/klend{-}shots}
+\BuiltInTok{cd}\NormalTok{ build/gui }\KeywordTok{\&\&} \ExtensionTok{./klend\_ario\_edit\_bench} \AttributeTok{{-}{-}iterations}\NormalTok{ 200}
+\ExtensionTok{python3}\NormalTok{ demo/klend\_ario\_demo.py }\AttributeTok{{-}{-}no{-}color}
+\end{Highlighting}
+\end{Shaded}
+
+Work order:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \st{\textbf{Measure the edit path}} --- done 2026-11-04; Milestone 1 is closed.
+  \texttt{klend\_ario\_edit\_bench} prints the numbers any time they need re-checking.
+\item
+  \textbf{Milestone 2} --- PipeWire sound, daemon single-instance/autostart.
+\item
+  \textbf{Milestone 3} --- encrypted-by-default first run and key prompts. The bench\textquotesingle s
+  \textasciitilde31 ms encrypted-open floor is the budget for the unlock dialog.
+\item
+  \textbf{Milestone 4} --- install rules, desktop entry, systemd unit.
+\item
+  \textbf{Release 1.1} --- the 10-hour sleep scheduler.
+\end{enumerate}
+
+Do not reopen the CLI (frozen) or add a sixth MCP tool without a recorded
+decision. Do not run the live GUI for verification.
+
+\end{document}

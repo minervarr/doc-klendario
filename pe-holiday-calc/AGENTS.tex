@@ -1,0 +1,236 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{doc\_PeHolidayCalc: documentation repository}\label{doc_peholidaycalc-documentation-repository}
+
+SPLIT LAYOUT. The original single repository (pe-holiday-calc) was split into three independent sibling
+repositories without history. Old path -\textgreater{} new location:
+
+\begin{itemize}
+\tightlist
+\item
+  include/, src/, cmake/, CMakeLists.txt (library only), .gitignore -\textgreater{} src\_PeHolidayCalc/ (same relative paths)
+\item
+  tests/, examples/, and the root CMakeLists.txt that builds and registers everything -\textgreater{} test\_PeHolidayCalc/
+  (the 7 suites are registered in test\_PeHolidayCalc/tests/peh\_tests.cmake; variables PEH\_SRC\_DIR / PEH\_DOC\_DIR)
+\item
+  README.md, AGENTS.md, opencode.jsonc, essentialAgent/ -\textgreater{} doc\_PeHolidayCalc/ (this repository, same relative paths)
+\item
+  NOT included anywhere: the local \texttt{git\_wrapper} binary (ignored, never tracked) and \texttt{yupi.sexo} (offensive file).
+\end{itemize}
+
+Where the sections below say "CMakeLists.txt" for tests or \texttt{pe\_holiday\_add\_test(...)}, look in
+test\_PeHolidayCalc/tests/peh\_tests.cmake; the helper itself is src\_PeHolidayCalc/cmake/TestHelpers.cmake.
+Build: cmake -S test\_PeHolidayCalc -B build -G Ninja -DCMAKE\_BUILD\_TYPE=Debug \&\& ctest -\/-test-dir build
+
+\begin{center}\rule{0.5\linewidth}{0.5pt}\end{center}
+
+\section{AGENTS.md}\label{agentsmd}
+
+Dependency-free \textbf{C++17} library for Peru\textquotesingle s national public holidays
+(\emph{feriados}), behind a provider registry; only Peru (\texttt{PE}) ships.
+
+\texttt{opencode.jsonc} auto-loads \texttt{essentialAgent/\{AGENTS,MEMORY,TESTING\}.md} and the
+\texttt{pe-holiday-calc} skill. Read \texttt{essentialAgent/MEMORY.md} before changing
+behavior or legal data; read \texttt{essentialAgent/PLAN.md} for phase status.
+
+\subsection{Build \& test}\label{build--test}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{cmake} \AttributeTok{{-}S}\NormalTok{ . }\AttributeTok{{-}B}\NormalTok{ build }\AttributeTok{{-}G}\NormalTok{ Ninja }\AttributeTok{{-}DCMAKE\_BUILD\_TYPE}\OperatorTok{=}\NormalTok{Debug}
+\ExtensionTok{ninja} \AttributeTok{{-}C}\NormalTok{ build}
+\ExtensionTok{ctest} \AttributeTok{{-}{-}test{-}dir}\NormalTok{ build }\AttributeTok{{-}{-}output{-}on{-}failure}
+\ExtensionTok{./build/peru}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{\texttt{CMAKE\_BUILD\_TYPE=Debug} is required.} \texttt{pe\_holiday\_add\_test()} registers
+  test targets only for Debug; with a Release/empty build type it prints a skip
+  message and \texttt{ctest} finds no suites.
+\item
+  One suite: \texttt{ninja\ -C\ build\ pe\_test\ \&\&\ ctest\ -\/-test-dir\ build\ -R\ pe\_test\ -\/-output-on-failure}
+\item
+  Tests are plain \texttt{assert()} binaries; every test source starts with
+  \texttt{\#undef\ NDEBUG}. Add new suites with \texttt{pe\_holiday\_add\_test(\textless{}name\textgreater{}\ SOURCES\ ...\ LIBS\ ...)} in \texttt{CMakeLists.txt}; use \texttt{pe\_holiday\_headers} for header-only
+  suites and \texttt{pe\_holiday\_calc} when the registry/providers are needed.
+\item
+  CMake lists sources explicitly --- \textbf{no globs}. Headers are \texttt{.hh}, sources
+  \texttt{.cc}; no test framework and no Cargo/Rust.
+\end{itemize}
+
+\subsection{Code facts that are easy to get wrong}\label{code-facts-that-are-easy-to-get-wrong}
+
+\begin{itemize}
+\tightlist
+\item
+  Namespace \texttt{klend\_ario::holidays}; target \texttt{pe\_holiday\_calc} (static, alias
+  \texttt{pe\_holiday\_calc::pe\_holiday\_calc}); public headers under
+  \texttt{include/klend\_ario/holidays/}.
+\item
+  \texttt{date.hh}, \texttt{easter.hh}, \texttt{holiday.hh} are header-only \texttt{constexpr}; provider
+  and registry logic lives in \texttt{src/}.
+\item
+  Query APIs (\texttt{holidaysFor}, \texttt{isHoliday}, \texttt{holidayOn}, \texttt{registerProvider})
+  return \texttt{std::optional} and never throw. Only \texttt{Date::create} / \texttt{Date::addDays}
+  throw, for invalid programmer input; untrusted input uses \texttt{Date::fromYmd} /
+  \texttt{Date::checkedAddDays}.
+\item
+  \texttt{Holiday::name} is a \texttt{std::string\_view}; its backing storage must outlive the
+  holiday. Registered providers must be static/global and outlive the registry.
+\item
+  The registry is process-global and mutexed. In \texttt{tests/custom\_provider\_test.cc}
+  the built-in-\texttt{PE} override must stay last; do not reorder registry tests.
+\item
+  No \texttt{\textless{}ctime\textgreater{}}, \texttt{std::chrono} calendar types, timezone database, OS headers,
+  JNI, platform \texttt{\#ifdef}s, filesystem, or network. Date math is pure integer
+  (Julian Day Number + Sakamoto).
+\end{itemize}
+
+\subsection{Legal data (do not "clean up")}\label{legal-data-do-not-clean-up}
+
+\begin{itemize}
+\tightlist
+\item
+  Base list is DL 713; year gating: Jun 7 from 2024, Jul 23 from 2023, Aug 6 and
+  Dec 9 from 2022. Counts: ≤2021 = 12, 2022 = 14, 2023 = 15, ≥2024 = 16.
+\item
+  Peru does \textbf{not} shift holidays to Monday: \texttt{observed} is always empty, and
+  \texttt{nonWorking} is always true.
+\item
+  \emph{Días no laborables}, regional/local holidays, and one-off non-working days
+  are deliberately excluded. Never add them without an explicit request.
+\item
+  Changing a date, name, or first year requires a cited, in-force source.
+  Sources and flagged uncertainties are in \texttt{README.md} §2, §6, §7.
+\item
+  Easter is Gregorian, valid 1583--4099; outside that range the movable holidays
+  are skipped while fixed dates remain.
+\item
+  The Rust reference was removed; its golden tests were ported. The executable
+  Rust/C++ parity dump was \textbf{never run} (no Rust toolchain). Do not claim it
+  was, and do not reintroduce Rust.
+\end{itemize}
+
+\subsection{Workspace \& git}\label{workspace--git}
+
+\begin{itemize}
+\tightlist
+\item
+  This is a \textbf{git submodule} at \texttt{libs/firstparty/pe-holiday-calc} in Klend-ario
+  (remote: codeberg \texttt{minervarr/pe-holiday-calc}). The parent already integrates
+  it via \texttt{add\_subdirectory} and \texttt{core/src/holidays.cc} (adapting
+  \texttt{std::optional} → \texttt{arc::Result}); its tests run through the parent CTest with
+  examples OFF.
+\item
+  \textbf{Do not modify the parent repo, \texttt{core/}, or sibling libraries from here.}
+  An API change here also needs a parent submodule-pin bump, done only when
+  asked.
+\item
+  Commit only when asked. A local \texttt{./git\_wrapper} exists (ignored, not tracked)
+  and accepts only \texttt{commit\ "\textless{}msg\textgreater{}"}, \texttt{push\ {[}-\/-force{]}}, \texttt{save\ "\textless{}msg\textgreater{}"\ {[}-\/-force{]}},
+  and \texttt{keys}; it forces identity \texttt{nava\ \textless{}nava@noreply.com\textgreater{}} and rejects
+  \texttt{Co-Authored-By} trailers.
+\item
+  Never stage \texttt{build/}, \texttt{build\_*/}, \texttt{compile\_commands.json}, or binaries.
+\item
+  When you make a decision or discover a gotcha, record it in
+  \texttt{essentialAgent/MEMORY.md} or the \texttt{PLAN.md} status log in the same change.
+\end{itemize}
+
+\end{document}

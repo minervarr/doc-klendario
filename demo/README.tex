@@ -1,0 +1,268 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\newenvironment{Shaded}{}{}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.49,0.56,0.16}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.53,0.00,0.00}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.56,0.13,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.73,0.13,0.13}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{1.00,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.25,0.63,0.44}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.02,0.16,0.49}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.50,0.00}{\textbf{#1}}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.40,0.40,0.40}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.44,0.13}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.74,0.48,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.73,0.40,0.53}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.10,0.09,0.49}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.25,0.44,0.63}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.38,0.63,0.69}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{caption}
+\captionsetup[table]{skip=6pt}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\author{}
+\date{}
+
+\begin{document}
+
+\section{Klend-ario demo}\label{klend-ario-demo}
+
+\texttt{klend\_ario\_demo.py} is the permanent, narrated end-to-end showcase for the
+built binaries. It is a \textbf{consumer}, not a second implementation: every action
+goes through the real CLI, MCP server or alarm daemon.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{ninja} \AttributeTok{{-}C}\NormalTok{ build}
+\ExtensionTok{python3}\NormalTok{ demo/klend\_ario\_demo.py}
+\end{Highlighting}
+\end{Shaded}
+
+Use it as a tutorial, as a smoke test after a build, or as a starting point for
+your own scripts. It exercises all 21 CLI verbs, the five MCP tools, encryption,
+export/import and the alarm engine.
+
+\subsection{What a run shows}\label{what-a-run-shows}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+\# & Section & Surfaces \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & Setup and isolation & \texttt{-\/-version}, \texttt{help\ add}, the temporary directory \\
+2 & Create & \texttt{add}, all four types, \texttt{-\/-start/-\/-end/-\/-duration}, \texttt{-\/-title}, notes, importance/urgency, alarm offset, hidden \\
+3 & Read and formats & \texttt{today}, \texttt{week}, \texttt{next}, \texttt{agenda}, \texttt{list}, \texttt{search}, \texttt{show}; text/table/json/csv/tsv; filters, sort, limit, hidden flags \\
+4 & Change & \texttt{edit} (partial fields, \texttt{-\/-shift}, \texttt{-\/-duration}), \texttt{duplicate}, \texttt{rm} (idempotent) \\
+5 & Intelligence & \texttt{conflicts}, \texttt{free}, \texttt{alarms}, \texttt{stats} \\
+6 & Health and interop & \texttt{doctor}, \texttt{holidays}, \texttt{export} (CSV/JSONL/ICS), \texttt{import} (dry-run, append, replace, preserve ids, rejected bad file) \\
+7 & Scripting & parse \texttt{-\/-format\ json} from Python and build a small day plan \\
+8 & Shell completion & \texttt{completion\ bash}, \texttt{zsh}, \texttt{fish} (printed, not installed) \\
+9 & Encryption & key file, plaintext rejection, right key, wrong key \\
+10 & MCP server & \texttt{initialize} (instructions), \texttt{tools/list} (titles/annotations, tier-filtered), create/get/list/update/delete, read-only permission denial \\
+11 & Alarm engine & \texttt{klend\_ario\_alarmd\ -\/-once\ -\/-notify\ log} with a trigger due now \\
+12 & Done & a short checklist, then cleanup \\
+\end{longtable}
+}
+
+Sections 10 and 11 skip with a visible note when their binaries have not been
+built. The CLI story always runs.
+
+\subsection{Options}\label{options}
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Option & Meaning \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\texttt{-\/-pause} & Wait for Enter between sections. The default is non-interactive. \\
+\texttt{-\/-keep} & Keep the temporary directory and print its path for inspection. \\
+\texttt{-\/-no-color} & Disable ANSI color. Color is also off automatically when stdout is not a TTY. \\
+\texttt{-\/-cli\ PATH} & Use a specific \texttt{klend\_ario\_cli} binary. \\
+\texttt{-\/-release} & Prefer \texttt{build\_release/} binaries over \texttt{build/}. \\
+\end{longtable}
+}
+
+Binary discovery is, in order: \texttt{-\/-cli}, the build directory next to the chosen
+CLI (or \texttt{build/}, then \texttt{build\_release/}), and finally \texttt{PATH}. A missing CLI is
+an error with the CMake/Ninja command to build it; a missing MCP server or alarm
+daemon only skips that section.
+
+\subsection{Focused MCP smoke test}\label{focused-mcp-smoke-test}
+
+\texttt{mcp\_smoke.py} is the quiet companion to the demo: it exercises only the MCP
+server, over the same newline-delimited JSON-RPC transport a real host uses.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{ninja} \AttributeTok{{-}C}\NormalTok{ build}
+\ExtensionTok{python3}\NormalTok{ demo/mcp\_smoke.py}
+\end{Highlighting}
+\end{Shaded}
+
+It asserts the \texttt{initialize} handshake and instructions, the five tool schemas
+with titles/annotations, a full create/get/list/update/delete round-trip,
+structured content, strict-input errors, relative time and durations, query
+visibility/search/sort/limit, update semantics, the default "now"/range,
+protocol resilience (malformed frames, string ids, batching, unknown methods),
+encryption through \texttt{-\/-key-file} and \texttt{KLEND\_ARIO\_KEY}, the read-only tier on a
+write-protected database, the \texttt{read,write} middle tier, startup options, and
+that stdout carries protocol frames and nothing else. When \texttt{klend\_ario\_cli} is
+built it also reads the MCP-written rows through the CLI on the same database,
+proving both frontends share one SQLite file.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\ExtensionTok{python3}\NormalTok{ demo/mcp\_smoke.py }\AttributeTok{{-}{-}release}   \CommentTok{\# prefer build\_release/}
+\ExtensionTok{python3}\NormalTok{ demo/mcp\_smoke.py }\AttributeTok{{-}{-}keep}      \CommentTok{\# inspect the temporary database}
+\ExtensionTok{python3}\NormalTok{ demo/mcp\_smoke.py }\AttributeTok{{-}v}          \CommentTok{\# print every JSON{-}RPC frame}
+\end{Highlighting}
+\end{Shaded}
+
+Exit codes: \texttt{0} every check passed, \texttt{1} a check failed, \texttt{2} bad arguments or a
+missing binary. The script uses one \texttt{klend\_ario\_mcp\_smoke-*} temporary
+directory, passes an explicit \texttt{-\/-db} to every process, drops \texttt{KLEND\_ARIO\_KEY}
+from the child environment, and removes the directory on exit, \texttt{SIGINT} and
+\texttt{SIGTERM}. It never touches the real \texttt{state} database or \texttt{opencode.jsonc}.
+
+\subsection{Clean-run guarantee}\label{clean-run-guarantee}
+
+Every run creates one \texttt{klend\_ario\_demo-*} directory under the system temporary
+directory. The database, exports, key files and imported database live there.
+Every database-backed command receives an explicit \texttt{-\/-db} pointing into that
+directory.
+
+The real \texttt{state} database (\texttt{arc::fs::layout("klend\_ario").state}) is never
+opened, created or inspected. Nothing is written inside the repository, and no
+network is used.
+
+Cleanup runs on normal exit, \texttt{SIGINT} and \texttt{SIGTERM}. \texttt{-\/-keep} is the only way to
+preserve a run. The script also needs no third-party Python packages: it is
+stdlib-only.
+
+Time expressions are relative (\texttt{today+9h}, \texttt{tomorrow+450m}, \texttt{now-1m}), so the
+demo works on any day without editing fixtures. The alarm section uses
+\texttt{-\/-horizon\ 86400}, so \texttt{-\/-pause} cannot make its trigger miss the poll window.
+
+\subsection{Exit codes}\label{exit-codes}
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{0} --- every step behaved as expected.
+\item
+  \texttt{1} --- the demo itself failed, or a command returned an unexpected result.
+\item
+  \texttt{2} --- bad arguments to the demo (from \texttt{argparse}).
+\end{itemize}
+
+Expected failures are part of the tour and are labelled: a usage error is \texttt{2},
+a runtime/data error is \texttt{1}. For example, opening an encrypted database without
+its key must exit \texttt{1}, and a bad import must exit \texttt{1} without changing the
+database.
+
+\subsection{Notes for maintainers}\label{notes-for-maintainers}
+
+\begin{itemize}
+\tightlist
+\item
+  The CLI is frozen; the demo is the first caller to break when a verb, flag or
+  output shape changes. Fix the demo in the same change.
+\item
+  Parse JSON/CSV/JSONL for values; do not scrape human text for decisions.
+  Text output is displayed because the demo is about the human view.
+\item
+  Do not add a demo-only flag or a third-party dependency. Every command shown
+  must already exist in \texttt{-\/-help}.
+\item
+  This is a showcase and a smoke test, not a CTest suite. \texttt{ctest} remains the
+  correctness gate; see \texttt{essentialAgent/DEMO.md}.
+\end{itemize}
+
+\end{document}
