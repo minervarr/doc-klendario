@@ -1,0 +1,53 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}\usepackage[utf8]{inputenc}\usepackage[margin=1.8cm]{geometry}\usepackage{fvextra}
+\title{Klendario: report of the split into src\_, doc\_ and test\_}\date{2026-12-25}
+\begin{document}\maketitle
+Historical record, in Spanish, as written that day: what was compared before and after, what passed, what was
+\textbf{not} tested and what was left to decide. Names and paths are those of that date and may have changed since.
+Lines about credentials and personal data were left out.
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\footnotesize]
+PRUEBA DE DIVISION Klend-ario -> src_KlendArio / doc_KlendArio / test_KlendArio   (2026-12-25)
+Origen: ~/code/minervarr/Klend-ario (solo lectura; copia sin build/.git en _scratch/orig_KlendArio). 169 entradas versionadas (166 ficheros + 3 submodulos).
+Destino: ~/pkg_t30/split/minervarr/{src,doc,test}_KlendArio, git init -b main, 1 commit "initial import" cada uno (git_wrapper, nava, sin remoto, sin push). Sin repos creados en GitHub.
+
+1. ARBOL Y CONTEOS
+src_KlendArio  (104 entradas = 100 ficheros + .gitmodules + 3 gitlinks)  CMakeLists.txt .gitignore .gitmodules core/(CMake,include,sql,src) cli/(CMake,src) gui/(CMake,src) mcp/(CMake,src) alarm/(CMake,src) libs/thirdparty/sqlite3mc(3) packaging/arch/PKGBUILD scripts/(build.sh, build_pyz.py, pyproject.toml, uv.lock, src/klend_ario_build) + submodulos assets/fonts, libs/firstparty/archive_engine, libs/firstparty/pe-holiday-calc
+doc_KlendArio  (28)  AGENTS.md (con cabecera SPLIT LAYOUT viejo->nuevo) README.md ROADMAP.md merged.md manifest.json opencode.jsonc essentialAgent/(10) docs/manual/(7 .tex/bib/latexmkrc) android|demo|gui|mcp/README.md .gitignore(nuevo)
+test_KlendArio (39)  CMakeLists.txt(nuevo) .gitignore(nuevo) cmake/TestHelpers.cmake core|cli|gui|mcp|alarm/tests (30 .cc de tests) gui/tools(2) demo/*.py(2) scripts/tests(2 .py)
+Cuentas: 169 = 100 src + 27 doc + 37 test + 5 (3 gitlinks, .gitmodules reescrito, git_wrapper excluido); cada original en exactamente un repo. Nuevos: CMakeLists de test, 2 .gitignore (doc, test); doc AGENTS.md con cabecera.
+Gitlinks: assets/fonts 0bb1f80 (el pin original, sin cambios); libs/firstparty/archive_engine af4fa59 = HEAD remoto de https://github.com/minervarr/src_ArchiveEngine.git (git ls-remote; el original apuntaba a c2c9fcd del repo antiguo archive_engine; mismo camino de carpeta); libs/firstparty/pe-holiday-calc 4e424a3 (pin original, URL codeberg intacta).
+
+2. DECISIONES
+- Motores no publicados (src_VkCanvasLbLaw, src_VulkanFontEngine, src_VkCompute): el original ya los localizaba por variable (VK_CANVAS_DIR, FONT_ENGINE_DIR, VKC_DIR), NO eran submodulos: solo cambia el defecto a ${MINERVARR_ROOT}/src_X (hermano); variables siguen como override. (VKC_DIR se define pero nadie la usa en el original.)
+- app_shell_generate_min_text_size: tools/min_text_size ahora esta en src_VulkanFontEngine; AppShellMinTextSize.cmake (en src_VkCanvasLbLaw) lo toma de ${FONT_ENGINE_DIR}/tools/min_text_size. Comprobado con compilacion GUI=ON (ver 3).
+- pe-holiday-calc: ES PROPIO de Nerio (codeberg.org/minervarr/pe-holiday-calc, los 4 commits son de nava). Declarado; NO se divide, queda como submodulo tal cual (su CMake registra 7 tests en ctest, se activan desde test_ con PE_HOLIDAY_BUILD_TESTS=ON; src_ solo los activa si esa variable viene puesta, por defecto OFF).
+- fonts (datos): submodulo tal cual (https://github.com/minervarr/fonts).
+- Cambios en src_: CMakeLists raiz (defectos hermanos, sin include(CTest) ni KLEND_BUILD_TESTS ni cmake/ de tests); core/cli/mcp/alarm: bloques de tests quitados; gui: tests quitados, y klend_ario_capture / klend_ario_edit_bench pasan a test_ (se construyen alli sobre los targets de src); ${CMAKE_SOURCE_DIR}/assets -> ${PROJECT_SOURCE_DIR}/assets para que funcione como subproyecto; PKGBUILD: quitada la linea que instalaba README.md (ahora en doc_) y comentarios de rutas.
+- test_: raiz con cache KLEND_SRC_DIR (defecto ../src_KlendArio) y KLEND_DOC_DIR (informativa; el original no tiene meta-tests de docs), FATAL_ERROR claro si falta src_ (probado con /nonexistent) o sus submodulos. Misma lista y nombres de 37 tests/targets; Debug por defecto; C++17; KLEND_ARIO_VERSION leida del CMake de src. -DKLEND_BUILD_GUI=ON construye ventana + capture + edit_bench (en klend_src/gui, junto a assets/fonts).
+- git_wrapper (binario 270K versionado en el original): NO incluido en ningun repo (la herramienta tiene repo propio git_Wrapper; mismo criterio que en ArchiveEngine). AGENTS.md lo menciona.
+- manifest.json y opencode.jsonc (metadatos/agente) -> doc_. libs/thirdparty/sqlite3mc/README.md se queda en src_ porque lleva la licencia (MIT) y el SHA-256 de lo vendorizado.
+- scripts/ (herramienta de build en Python, stdlib) -> src_; scripts/tests -> test_. demo/*.py -> test_ (consumidores de los binarios; llevan --cli/--server para apuntar a los binarios).
+- LICENSE: el ORIGINAL NO TIENE LICENSE (el PKGBUILD declara AGPL3 y los sub-repos son AGPL, pero no hay fichero). NO se invento ninguno: src_KlendArio sin LICENSE. A decidir por el autor.
+
+3. CTEST (Debug, Ninja, 3 corridas cada uno; ninguno intermitente)
+Linea base: cmake -S orig_KlendArio -B b_KA_orig -DCMAKE_BUILD_TYPE=Debug ; 216 pasos de build ; ctest x3 -> 37/37 Passed las 3 veces.
+Reparto: cmake -S test_KlendArio -B b_KA_split (Debug por defecto) ; 216 pasos ; ctest x3 -> 37/37 Passed las 3 veces.
+Lista identica (diff de nombre+resultado = vacio): date_test easter_test holiday_test registry_test custom_provider_test pe_test pe_official_calendar_test (de pe-holiday-calc) event timeexpr schema query conflict free stats diagnostics export import sync alarm holidays (core, 12) args format e2e completion (cli, 4) week_layout local_time editor editor_store editor_scene theme scene text_inputs refresh week_store (gui, 10) json server (mcp, 2) engine (alarm, 1) (todos con sufijo _test). Sin diferencias.
+Extras: src_KlendArio solo (cmake -S src, 59 pasos) compila cli/mcp/alarmd sin tests. GUI=ON: original (con los motores nuevos via -DVK_CANVAS_DIR/-DFONT_ENGINE_DIR) 354 pasos; reparto con defectos hermanos 354 pasos, construye klend_ario_gui, capture y edit_bench, ctest 37/37. demo/mcp_smoke.py contra los binarios de origen y de reparto: 66 checks passed en ambos.
+Documentacion: latexmk (copia privada, lualatex+biber) de docs/manual en original y en doc_: ambos rc=0, main.pdf de 10 paginas, 73789 bytes, identico.
+Logs: _scratch/log_KA_*.txt, tex_KA_o.log, tex_KA_s.log.
+
+4. LO QUE NO PUDE COMPROBAR
+- Ejecutar klend_ario_gui / capture / edit_bench (ventana Wayland/GPU, Vulkan real): solo compilados y enlazados, no ejecutados. Android: diferido en el propio proyecto (android/README.md); nada que construir.
+- makepkg del PKGBUILD no ejecutado. scripts/tests (pytest no instalado) y demo/klend_ario_demo.py no ejecutados.
+- El clon limpio de src_ con `git submodule update --init` desde las URLs finales: los submodulos se anadieron clonando de esas URLs (fonts, src_ArchiveEngine, codeberg) y se comprobaron los SHA; pero el repo src_KlendArio aun no existe en GitHub.
+- Los motores hermanos se usaron desde los repos locales src_VkCanvasLbLaw/src_VulkanFontEngine (HEAD d90c43f / 2e2cc1b).
+
+5. QUE CAMBIAR EN EL ORIGINAL Y CONSUMIDORES
+- Original: sustituir por los tres repos; retirar git_wrapper binario, .gitmodules apunta a src_ArchiveEngine (el submodulo antiguo c2c9fcd -> af4fa59). Los motores ya no son submodulos ni estan en el arbol: la app espera ../src_VkCanvasLbLaw etc. (hermanos).
+- Docs (AGENTS/essentialAgent/README) aun describen rutas viejas (build/cli..., ctest en la raiz); solo AGENTS.md tiene cabecera de equivalencias. scripts/ (builder Python) sigue asumiendo "Debug incluye tests" y ctest en el mismo arbol: ya no, los tests se corren desde test_KlendArio.
+- Las reglas del autor para docs piden .tex: los .md de essentialAgent se dejaron tal cual (no reescritos).
+- Nada sin clasificar.
+
+\end{Verbatim}
+\end{document}
